@@ -401,6 +401,24 @@ main { overflow-x: clip; }
   .contact-list { grid-template-columns: repeat(2, 1fr); }
 }
 
+@media (max-width: 39.99rem) {
+  .header-inner { gap: 0.5rem; }
+  .brand { gap: 0.4rem; min-width: 0; font-size: 0.82rem; }
+  .brand span { white-space: nowrap; }
+  .header-actions { flex: 0 0 auto; gap: 0.4rem; }
+  .header-actions .button-small { min-height: 2.35rem; padding: 0.35rem 0.7rem; flex: 0 0 auto; white-space: nowrap; font-size: 0.85rem; }
+  .menu-button { flex: 0 0 2.5rem; }
+
+  .section.problem-section { margin-block: 1rem; padding: 1.25rem; }
+  .problem-section .kicker { font-size: 0.72rem; }
+  .problem-section h2 { font-size: 1.55rem; line-height: 1.2; }
+  .problem-section > p:last-child { font-size: 0.95rem; line-height: 1.6; }
+
+  .stats li { padding: 0.85rem 1rem; }
+  .stats strong { font-size: 1.35rem; }
+  .stats span { font-size: 0.85rem; }
+}
+
 @media (min-width: 56rem) {
   .nav, .header-open .nav {
     display: flex; flex-direction: row; gap: 1.75rem; position: static;
