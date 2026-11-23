@@ -7,8 +7,29 @@ export default function Header() {
   const location = useLocation()
   const here = location.pathname + location.hash
   const [openOn, setOpenOn] = useState<string | null>(null)
+  const [showBrandPhoto, setShowBrandPhoto] = useState(location.pathname !== '/')
   const open = openOn === here
   const setOpen = (value: boolean) => setOpenOn(value ? here : null)
+
+  useEffect(() => {
+  if (location.pathname !== '/') {
+    setShowBrandPhoto(true)
+    return
+  }
+
+  const portrait = document.querySelector('.hero-home .portrait')
+  if (!portrait) {
+    setShowBrandPhoto(true)
+    return
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    setShowBrandPhoto(!entry.isIntersecting)
+  }, { rootMargin: '-64px 0px 0px', threshold: 0 })
+
+  observer.observe(portrait)
+  return () => observer.disconnect()
+}, [location.pathname])
 
   useEffect(() => {
     if (!open) return
@@ -23,7 +44,13 @@ export default function Header() {
     <header className={open ? 'header header-open' : 'header'}>
       <div className="container header-inner">
         <Link to="/" className="brand">
-          {hero.photo && <img className="brand-photo" src={hero.photo.src} alt="" />}
+          {hero.photo && (
+  <img
+    className={showBrandPhoto ? 'brand-photo is-visible' : 'brand-photo'}
+    src={hero.photo.src}
+    alt=""
+  />
+)}
           <span>{site.name}</span>
         </Link>
         <nav aria-label="Main" id="main-nav">
