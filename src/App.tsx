@@ -21,7 +21,7 @@ export default function App() {
     <BrowserRouter>
       <PageEffects />
       <Header />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/work/storehatch" element={<StoreHatchPage />} />

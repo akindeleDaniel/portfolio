@@ -41,19 +41,20 @@ export const nav = [
 ]
 
 export const header = {
-  hireLabel: 'Hire me',
+  hireLabel: "Let's talk",
   openMenuLabel: 'Open menu',
   closeMenuLabel: 'Close menu',
 }
 
 export const hero = {
   eyebrow: `${site.role} · ${site.location}`,
-  title: 'I build online stores and payment systems that real people use.',
+  title: 'I help early-stage founders turn their ideas into products real people can use.',
   intro:
-    'I built and run StoreHatch, a marketplace where anyone can open a shop, take payments through Paystack and Flutterwave, and get paid straight to their bank. I work across the whole stack: React, Node.js, PostgreSQL and the hosting around them.',
+    'From understanding the problem to launching a working MVP, I handle the technical side so you can focus on building your business.',
   availability: 'Open to remote and freelance work', // short enough for one line on a phone
   subtitle: 'Websites, online stores and booking systems for small businesses.',
-  hireLabel: 'Hire me on WhatsApp',
+  hireLabel: "Let's talk",
+  workLabel: 'Explore my work',
   cvLabel: 'Download CV',
   caseStudyLabel: 'See StoreHatch',
   photo: { src: '/images/portfolio-image.jpg', alt: 'Daniel Akindele Ojo', width: 2189, height: 1685 } as Image,

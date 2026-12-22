@@ -1,61 +1,18 @@
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import Hero from '../components/Hero.tsx'
 import ProjectCard from '../components/ProjectCard.tsx'
 import {
   about, contact, hero, links, projects, projectsSection, services, site, skillsSection, workProcess,
 } from '../content.ts'
 
 export default function HomePage() {
-  const [photoOpen, setPhotoOpen] = useState(false)
-
   useEffect(() => {
     document.title = `${site.name} · ${site.role}`
   }, [])
 
-  useEffect(() => {
-    if (!photoOpen) return
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setPhotoOpen(false)
-    }
-    window.addEventListener('keydown', closeOnEscape)
-    return () => window.removeEventListener('keydown', closeOnEscape)
-  }, [photoOpen])
-
   return (
     <>
-      <section className="hero container hero-home">
-        <div className="hero-text">
-          <p className="badge"><span className="dot" aria-hidden="true" />{hero.availability}</p>
-          <h1>{hero.title}</h1>
-          <p className="hero-sub">{hero.subtitle}</p>
-          <p className="lead">{hero.intro}</p>
-          <p className="eyebrow">{hero.eyebrow}</p>
-          <div className="actions">
-            <a href={links.whatsapp} className="button" target="_blank" rel="noreferrer">{hero.hireLabel}</a>
-            {links.calendly && (
-              <a href={links.calendly} className="button button-ghost" target="_blank" rel="noreferrer">{hero.callLabel}</a>
-            )}
-            {links.cv && <a href={links.cv} className="button button-ghost" download>{hero.cvLabel}</a>}
-            <Link to="/work/storehatch" className="button button-ghost">{hero.caseStudyLabel}</Link>
-          </div>
-        </div>
-        <div className="portrait">
-          {hero.photo
-            ? <button className="portrait-button" type="button" onClick={() => setPhotoOpen(true)} aria-label="View full portrait">
-                <img src={hero.photo.src} alt={hero.photo.alt} width={hero.photo.width} height={hero.photo.height} />
-              </button>
-            : <span className="portrait-initials" aria-hidden="true">{hero.initials}</span>}
-        </div>
-      </section>
-
-      {photoOpen && hero.photo && (
-        <div className="photo-viewer" role="dialog" aria-modal="true" aria-label="Full portrait" onClick={(event) => {
-          if (event.target === event.currentTarget) setPhotoOpen(false)
-        }}>
-          <button className="photo-viewer-close" type="button" onClick={() => setPhotoOpen(false)} aria-label="Close full portrait">×</button>
-          <img src={hero.photo.src} alt={hero.photo.alt} />
-        </div>
-      )}
+      <Hero />
 
       <section className="container" aria-label="Highlights">
         <ul className="stats">
