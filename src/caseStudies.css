@@ -1,0 +1,142 @@
+/* Scoped to the project reader. Selected Work and the page shell stay unchanged. */
+dialog.case-study-dialog[data-project] {
+  --bg: #0c0e12;
+  --surface: #13171b;
+  --surface-2: #1c2226;
+  width: min(70rem, calc(100% - 3rem));
+  background: radial-gradient(ellipse at 95% 0%, color-mix(in srgb, var(--project-brand) 25%, transparent), transparent 48%), #0c0e12;
+  scrollbar-width: thin;
+  scrollbar-color: #596562 #0c0e12;
+  scrollbar-gutter: stable;
+}
+.case-study-dialog::-webkit-scrollbar { width: 8px; }
+.case-study-dialog::-webkit-scrollbar-track { background: #0c0e12; }
+.case-study-dialog::-webkit-scrollbar-thumb { background: #596562; border: 2px solid #0c0e12; border-radius: 8px; }
+.case-study-dialog::-webkit-scrollbar-thumb:hover { background: #82908a; }
+.case-study-dialog .case-study-toolbar {
+  min-height: 4rem; padding: 0.6rem clamp(1.25rem, 4vw, 3rem);
+  background: #0c0e12; border-bottom-color: #2a3034;
+}
+.case-study-dialog .case-study-toolbar > span { font-size: 0.9rem; font-weight: 700; }
+.case-study-dialog .case-study-close {
+  display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  padding: 0; border: 1px solid #36403f; border-radius: 0.65rem;
+  background: #15191d; color: #cbd2ce;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.case-study-dialog .case-study-close:hover { background: #20262a; border-color: var(--accent); color: #fff; }
+.case-study-dialog .case-study-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; color: #fff; }
+.case-study-close svg { display: block; pointer-events: none; transition: transform 160ms ease; }
+.case-study-close:hover svg { transform: rotate(8deg) scale(1.08); }
+.case-reading-progress { position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; appearance: none; border: 0; background: transparent; color: var(--accent); }
+.case-reading-progress::-webkit-progress-bar { background: transparent; }
+.case-reading-progress::-webkit-progress-value { background: var(--accent); }
+.case-reading-progress::-moz-progress-bar { background: var(--accent); }
+.case-study-dialog .case-study-body { max-width: 70rem; margin-inline: auto; padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 3rem) 0; }
+.case-study-intro { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 2rem; align-items: center; }
+.case-study-intro-copy { min-width: 0; }
+.case-study-intro h2 { margin: 0 0 1.25rem; }
+.case-study-intro .project-brand { gap: 0.8rem; }
+.case-study-intro .project-brand img { width: 2.75rem; height: 2.75rem; }
+.case-study-intro .project-brand svg { width: 2.5rem; height: 2.75rem; }
+.case-study-intro .project-brand-storehatch .project-brand-wordmark { font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
+.case-study-intro .project-brand-prime-haven .project-brand-wordmark { font-size: clamp(0.95rem, 1.8vw, 1.4rem); }
+.case-study-intro .project-brand-prime-haven .project-brand-wordmark > span { font-size: 0.65em; }
+.case-study-deck { max-width: 39ch; font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.5; color: var(--text); }
+.case-study-meta { display: flex; flex-wrap: wrap; gap: 1.25rem 3rem; margin: 1.75rem 0; }
+.case-study-meta div { max-width: 36ch; }
+.case-study-meta dt { color: var(--muted); font-size: 0.75rem; margin-bottom: 0.25rem; }
+.case-study-meta dd { margin: 0; font-size: 0.875rem; }
+.case-study-dialog .case-study-body .button:not(.button-ghost) { background: var(--text); border-color: var(--text); color: #0c0e12; }
+.case-study-dialog .button { font-size: 0.875rem; }
+.case-study-dialog .button-ghost { color: var(--text); border-color: #46504f; }
+.case-study-showcase { min-width: 0; margin: 0; }
+.case-study-showcase img { width: 100%; height: auto; border: 1px solid #2a3034; border-radius: 0.75rem; }
+.case-study-standfirst { max-width: 56ch; margin: 1.5rem 0 0.75rem; color: var(--text); }
+.case-study-private, .case-study-dialog .case-study-notice { max-width: 66ch; margin-bottom: 1.75rem; color: var(--muted); font-size: 0.9rem; line-height: 1.8; }
+.case-study-dialog .case-study-section { margin: 0; padding-block: 1.75rem; border-top: 1px solid #2a3034; }
+.case-study-dialog .case-study-section h3 { max-width: 30ch; margin-bottom: 1.25rem; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.25; letter-spacing: -0.03em; }
+.case-study-dialog .case-study-section > p, .case-study-dialog .case-study-section > .list { max-width: 66ch; color: var(--muted); line-height: 1.85; }
+.case-study-dialog .case-study-section > p:last-child { margin-bottom: 0; }
+.case-study-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
+.case-study-dialog .case-study-split .case-study-section h3 { font-size: 1.45rem; }
+.case-study-dialog .case-study-section .list { padding-left: 1.1rem; }
+.case-study-dialog .case-study-section .list li::marker { color: var(--accent); }
+.case-technology-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem 1rem; list-style: none; margin: 1.5rem 0; padding: 0; }
+.case-technology-grid li { display: flex; align-items: center; gap: 0.65rem; min-width: 0; font-size: 0.875rem; }
+.case-technology-grid img { flex-shrink: 0; width: 1.625rem; height: 1.625rem; object-fit: contain; }
+.case-study-dialog .technology-logo-invert { filter: invert(1); }
+.case-study-dialog .technology-logo-disc { padding: 3px; border-radius: 50%; background: #fff; }
+.case-study-integrations { font-size: 0.875rem; }
+.case-study-evidence { padding-block: 1.5rem; border-top: 1px solid #2a3034; }
+.case-study-evidence summary, .case-study-code summary { cursor: pointer; min-height: 2.75rem; padding-block: 0.65rem; font-weight: 600; }
+.case-study-evidence summary::marker, .case-study-code summary::marker { color: var(--accent); }
+.case-study-evidence .screenshots { margin-top: 1.5rem; }
+.case-study-dialog .case-study-video-prompt { padding: 1.5rem 0; text-align: left; border: 0; border-radius: 0; }
+.case-study-dialog .case-study-section > figcaption { font-size: 0.85rem; margin-top: 0.75rem; }
+.case-study-code { border-top: 1px solid #2a3034; padding-block: 0.5rem; }
+.case-study-code > p { max-width: 66ch; color: var(--muted); font-size: 0.9rem; line-height: 1.8; }
+.case-study-code pre { margin: 1rem 0; padding: 1.25rem; overflow-x: auto; background: #13171b; border: 1px solid #2a3034; border-radius: 0.5rem; font: 0.8rem/1.8 ui-monospace, Consolas, monospace; }
+.case-study-inline-link { display: inline-flex; align-items: center; min-height: 2.75rem; text-underline-offset: 0.35rem; }
+.case-architecture-instruction { max-width: 64ch; color: var(--muted); font-size: 0.875rem; }
+.architecture-canvas { position: relative; height: 20rem; margin-top: 0.75rem; }
+.architecture-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.architecture-lines-mobile { display: none; }
+.architecture-connection path { fill: none; stroke: #687875; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.architecture-connection.is-active path { stroke: var(--accent); }
+.architecture-connection .architecture-pulse { stroke-width: 3; stroke-dasharray: 4 96; opacity: 0; animation: architecture-pulse 1200ms ease-out 1; }
+@keyframes architecture-pulse {
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  12%, 80% { opacity: 0.8; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.architecture-node { position: absolute; left: var(--node-x); top: var(--node-y); transform: translate(-50%, -50%); width: 29.333%; min-height: 5.75rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; padding: 0.6rem 0.4rem; background: #0c0e12; border: 1px solid #46504f; border-radius: 0.5rem; color: var(--text); font: inherit; cursor: pointer; }
+.architecture-node img, .architecture-node svg { flex-shrink: 0; object-fit: contain; }
+.architecture-node:hover { border-color: #82908a; }
+.architecture-node:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.architecture-node strong { font-size: 0.85rem; font-weight: 600; }
+.architecture-node span { color: var(--muted); font-size: 0.7rem; }
+.architecture-node[aria-pressed='true'] { border-color: var(--accent); }
+.architecture-detail { padding-top: 1.5rem; border-top: 1px solid #2a3034; }
+.architecture-detail h4 { margin: 0 0 0.75rem; font-size: 1.1rem; }
+.architecture-detail > p { max-width: 64ch; min-height: 3.6em; color: var(--muted); line-height: 1.8; }
+.architecture-detail ul { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.75rem; font-size: 0.8rem; }
+.architecture-detail li span { display: block; margin-top: 0.15rem; color: var(--muted); }
+.case-study-footer { max-width: 70rem; margin: auto; padding: 0.5rem clamp(1.25rem, 4vw, 3rem) 2rem; }
+.case-workflow { margin: 0; padding: 1.5rem 0; border-top: 1px solid #2a3034; }
+.case-workflow figcaption { font-size: 1.1rem; font-weight: 600; }
+.case-workflow ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; margin: 1.25rem 0; }
+.case-workflow li { position: relative; padding: 1.25rem 1.1rem 0 0; border-top: 1px solid #687875; }
+.case-workflow li::before { content: ''; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
+.case-workflow li:not(:last-child)::after { content: ''; position: absolute; top: -4px; right: 0.75rem; width: 7px; height: 7px; border-top: 1px solid #a7b0ac; border-right: 1px solid #a7b0ac; transform: rotate(45deg); }
+.case-workflow strong { font-size: 0.85rem; }
+.case-workflow li p, .case-workflow-note { color: var(--muted); font-size: 0.8rem; line-height: 1.75; }
+.case-workflow-note { max-width: 76ch; margin-bottom: 0; }
+@media (max-width: 48rem) {
+  .case-study-intro { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .case-workflow ol { grid-template-columns: minmax(0, 1fr); padding-left: 0.25rem; }
+  .case-workflow li { padding: 0 0 1.25rem 1.25rem; border-top: 0; border-left: 1px solid #687875; }
+  .case-workflow li::before { top: 0.4rem; left: -4px; }
+  .case-workflow li:not(:last-child)::after { top: auto; bottom: 0.5rem; left: -4px; transform: rotate(135deg); }
+  .case-workflow li:last-child { border-color: transparent; padding-bottom: 0; }
+  .case-workflow li p { margin: 0.25rem 0 0; }
+}
+@media (max-width: 45rem) {
+  .case-study-split { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .case-technology-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .architecture-canvas { height: 30rem; }
+  .architecture-lines-desktop { display: none; }
+  .architecture-lines-mobile { display: block; }
+  .architecture-node { left: var(--node-mobile-x); top: var(--node-mobile-y); width: 44%; }
+}
+@media (max-width: 39.99rem) {
+  dialog.case-study-dialog[data-project] { width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .case-study-dialog .case-study-body { padding-block: 2rem; }
+  .case-study-dialog .case-study-section { padding-block: 2rem; }
+  .case-study-meta { gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .architecture-connection .architecture-pulse { animation: none; opacity: 0; }
+  .case-study-close svg { transition: none; }
+  .case-study-close:hover svg { transform: none; }
+}

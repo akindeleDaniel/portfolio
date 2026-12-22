@@ -1,5 +1,6 @@
 // All text on the site lives here. Edit this file, not the components.
 import { shortTimeSince, type YearMonth } from './experience.ts'
+import type { ProjectSlug } from './projectExperience.ts'
 // Code snippets live as plain text files so backticks in the code need no escaping.
 import splitPaymentCode from './snippets/split-payment.ts.txt?raw'
 import settlementCode from './snippets/settlement.ts.txt?raw'
@@ -69,7 +70,7 @@ export const hero = {
 }
 
 export type Project = {
-  slug: string
+  slug: ProjectSlug
   name: string
   label?: string
   summary: string
@@ -77,6 +78,7 @@ export type Project = {
   tags: string[]
   href: string // internal route or external URL
   liveUrl?: string
+  codeUrl?: string
   image?: Image
 }
 
@@ -87,6 +89,7 @@ export type Image = {
   width: number
   height: number
   caption?: string
+  srcSet?: string
 }
 
 export const projectsSection = {
@@ -95,15 +98,13 @@ export const projectsSection = {
   intro: 'Live products and demos I have built.',
 }
 
-// Add the two public demos here when they are ready:
-// a business landing page with booking, and a small dashboard with login and charts.
 export const projects: Project[] = [
   {
     slug: 'storehatch',
     name: 'StoreHatch',
     label: 'Live product · Built and run by me',
     summary:
-      'A multi-shop marketplace: each seller gets a shop at shopname.storehatch.app, buyers fill one cart across many shops, and payments split straight to sellers’ banks.',
+      'An online marketplace with seller shops, a shared cart and split payments.',
     highlights: [
       'Paystack and Flutterwave split payments',
       'One cart across many shops',
@@ -114,13 +115,86 @@ export const projects: Project[] = [
     href: '/work/storehatch',
     liveUrl: 'https://storehatch.app',
     image: {
-      src: '/images/storehatch.webp',
-      alt: 'StoreHatch home page with a product search and a shopping list prompt',
-      width: 1890,
-      height: 643,
+      src: '/images/storehatch-showcase-1440.webp',
+      srcSet: '/images/storehatch-showcase-768.webp 768w, /images/storehatch-showcase-1440.webp 1440w',
+      alt: 'StoreHatch marketplace shown on a laptop, tablet and phone',
+      width: 1440,
+      height: 900,
+    },
+  },
+  {
+    slug: 'prime-haven',
+    name: 'Prime Haven',
+    label: 'Self-directed concept project',
+    summary:
+      'Property discovery, agent workflows and listing reviews for a fictional Nigerian agency.',
+    tags: ['Next.js', 'TypeScript', 'Express', 'PostgreSQL', 'Prisma', 'Cloudinary'],
+    href: '/?project=prime-haven#projects',
+    liveUrl: 'https://prime-haven-ruddy.vercel.app/',
+    codeUrl: 'https://github.com/akindeleDaniel/prime-haven',
+    image: {
+      src: '/images/prime-haven-showcase-1440.webp',
+      srcSet: '/images/prime-haven-showcase-768.webp 768w, /images/prime-haven-showcase-1440.webp 1440w',
+      alt: 'Prime Haven property discovery website shown on a laptop and phone',
+      width: 1440,
+      height: 900,
     },
   },
 ]
+
+export const caseStudyUi = {
+  openLabel: 'View case study',
+  liveLabel: 'Visit live site',
+  closeLabel: 'Close case study',
+  loadingLabel: 'Loading case study…',
+  loadVideoLabel: 'Load StoreHatch demo video',
+  videoSize: 'MP4 · 11.8 MB. Loads only when requested.',
+}
+
+// Verified read-only against local prime-haven source at 68fa62b.
+// Tests were inspected, not run; no counts or operational outcomes are claimed.
+export const primeHaven = {
+  tagline: 'Property discovery, listing workflows and inquiry management in one platform.',
+  notice: 'Self-directed concept project for a fictional Nigerian agency. Listings are fictional; this is not commissioned client work or an operating real estate business.',
+  sections: [
+    {
+      title: 'The problem I explored',
+      paragraphs: [
+        'A property website needs more than a catalogue. Agents need a place to prepare listings, administrators need control over what is published, and inquiries need to reach the right people.',
+        'I built Prime Haven to explore those connected workflows, from public property search to the staff tools behind it.',
+      ],
+    },
+    {
+      title: 'Property discovery and inquiries',
+      paragraphs: [
+        'Visitors can filter listings by location, purpose, property type and price, inspect property details, save favourites locally without an account, and send inquiries or viewing requests.',
+        'Public queries restrict results to eligible published listings. The inquiry workflow records customer requests and supports staff follow-up rather than treating an email as the only record.',
+      ],
+    },
+    {
+      title: 'A controlled listing lifecycle',
+      paragraphs: [
+        'Agents prepare private drafts and submit properties for review. Administrators approve or reject submissions, while status transitions control publication, offers, closure and archival.',
+        'The Express backend checks staff roles and current resource ownership. Version checks help detect stale updates when two people work on the same resource.',
+      ],
+    },
+    {
+      title: 'How the system fits together',
+      paragraphs: [
+        'A Next.js frontend serves the public website and staff portals. Same-origin route handlers forward application requests to an Express API, which owns authorization, validation and business rules.',
+        'Prisma connects the API to PostgreSQL. Staff sessions are stored server-side with expiry and revocation. Cloudinary handles authorized image uploads, and Resend supports transactional email.',
+      ],
+    },
+    {
+      title: 'Testing and limits',
+      paragraphs: [
+        'The repository includes backend tests for authentication, public queries, inquiries, draft validation and resource versions, alongside frontend tests for forms and interaction logic.',
+        'This portfolio describes the implementation, not a measured business outcome. No agency clients, sales, conversion gains or test-pass counts are claimed.',
+      ],
+    },
+  ],
+  stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'Zod', 'Cloudinary', 'Resend'],
+}
 
 export const services = {
   label: 'Services',

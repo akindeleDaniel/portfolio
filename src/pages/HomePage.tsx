@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import Hero from '../components/Hero.tsx'
-import ProjectCard from '../components/ProjectCard.tsx'
+import SelectedWork from '../components/SelectedWork.tsx'
 import {
-  about, contact, hero, links, projects, projectsSection, services, site, skillsSection, workProcess,
+  about, contact, hero, links, services, site, skillsSection, workProcess,
 } from '../content.ts'
 
 export default function HomePage() {
@@ -25,16 +25,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section id="projects" className="section container">
-        <div className="reveal">
-          <p className="kicker">{projectsSection.label}</p>
-          <h2>{projectsSection.title}</h2>
-          <p className="muted">{projectsSection.intro}</p>
-        </div>
-        <div className="projects reveal">
-          {projects.map((p) => <ProjectCard key={p.slug} project={p} />)}
-        </div>
-      </section>
+      <SelectedWork />
 
       <section id="services" className="section container">
         <div className="reveal">

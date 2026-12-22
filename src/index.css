@@ -30,6 +30,13 @@
 html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; -webkit-tap-highlight-color: transparent; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 #root { flex: 1; display: flex; flex-direction: column; }
+.project-copy h3 { display: flex; align-items: center; gap: 0.65rem; }
+.project-brand { display: inline-flex; align-items: center; gap: 0.65rem; vertical-align: middle; flex-shrink: 0; color: #f2f1ed; }
+.project-brand img { display: block; width: 2rem; height: 2rem; object-fit: contain; }
+.project-brand svg { display: block; width: 1.85rem; height: 2rem; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; }
+.project-brand-storehatch .project-brand-wordmark { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.project-brand-prime-haven .project-brand-wordmark { display: flex; flex-direction: column; font-size: 0.7rem; letter-spacing: 0.16em; font-weight: 700; line-height: 1.65; }
+.project-brand-prime-haven .project-brand-wordmark > span { font-size: 0.5rem; letter-spacing: 0.27em; font-weight: 500; }
 main { flex: 1; }
 
 h1, h2, h3 { line-height: 1.15; margin: 0 0 0.75rem; letter-spacing: -0.02em; }
@@ -173,11 +180,92 @@ img, video { max-width: 100%; display: block; }
 .panel h3 { margin-bottom: 0.4rem; }
 .panel p { margin: 0; }
 
-/* Projects */
-.projects { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
-.project-image { background: var(--surface-2); border-bottom: 1px solid var(--border); }
-.project-image img { width: 100%; height: auto; }
-.project h3 { font-size: 1.5rem; }
+/* Project worlds use brand samples from the original applications. */
+:root[data-project='storehatch'],
+.project[data-project='storehatch'],
+.case-study-dialog[data-project='storehatch'] {
+  --project-brand: #174b3a;
+  --project-on-brand: #f8f5ef;
+  --accent: #c8d6ce;
+  --accent-soft: #1d3027;
+  --accent-text: #0c0e12;
+}
+:root[data-project='prime-haven'],
+.project[data-project='prime-haven'],
+.case-study-dialog[data-project='prime-haven'] {
+  --project-brand: #710014;
+  --project-on-brand: #f2f1ed;
+  --accent: #e5a5af;
+  --accent-soft: #382029;
+  --accent-text: #0c0e12;
+}
+/* Keep the Obsidian base steady; crossfade fixed gradient layers instead. */
+.case-study-dialog[data-project] {
+  --bg: color-mix(in srgb, var(--project-brand) 32%, #0c0e12);
+  --surface: color-mix(in srgb, var(--project-brand) 14%, #13171b);
+  --surface-2: color-mix(in srgb, var(--project-brand) 20%, #1c2226);
+}
+body { background: var(--bg); isolation: isolate; }
+.project-atmosphere { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.project-atmosphere::before, .project-atmosphere::after {
+  content: ''; position: absolute; inset: 0; opacity: 0;
+  transition: opacity 450ms ease;
+}
+.project-atmosphere::before {
+  background: radial-gradient(ellipse at 20% 45%, rgb(23 75 58 / 38%), transparent 75%);
+}
+.project-atmosphere::after {
+  background: radial-gradient(ellipse at 80% 45%, rgb(113 0 20 / 32%), transparent 75%);
+}
+:root[data-project='storehatch'] .project-atmosphere::before,
+:root[data-project='prime-haven'] .project-atmosphere::after { opacity: 1; }
+.header .brand span { transition: color 450ms ease; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.work-heading { margin-bottom: 1.5rem; }
+.work-heading h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.work-heading p { margin: 0; }
+.projects { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.project {
+  display: flex; flex-direction: column; min-width: 0;
+}
+.project-image {
+  display: block; aspect-ratio: 16 / 10; overflow: hidden;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface-2);
+  box-shadow: 0 0 32px -12px transparent;
+  transition: border-color 450ms ease, box-shadow 450ms ease;
+}
+.project[data-active] .project-image {
+  border-color: color-mix(in srgb, var(--project-brand) 75%, var(--accent));
+  box-shadow: 0 0 32px -12px color-mix(in srgb, var(--project-brand) 55%, transparent);
+}
+.project-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.project-copy { display: flex; flex-direction: column; flex: 1; min-width: 0; padding-top: 1rem; }
+.project h3 { font-size: clamp(1.35rem, 2vw, 1.65rem); line-height: 1.2; margin-bottom: 0.35rem; }
+.project-status { font-size: 0.75rem; color: var(--accent); margin-bottom: 0.5rem; }
+.project-copy > p:not(.project-status) { max-width: 48ch; margin-bottom: 0.75rem; color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: auto; padding-top: 0.875rem; }
+.project-actions .button { min-height: 2.75rem; padding: 0.5rem 0.875rem; font-size: 0.8125rem; }
+.project-actions .button, .case-study-body .button:not(.button-ghost) { background: var(--project-brand); border-color: var(--accent); color: var(--project-on-brand); }
+.project-case-link { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--text); font-weight: 600; font-size: 0.8125rem; text-underline-offset: 0.4rem; text-decoration-color: var(--accent); }
+.project-case-link:hover { color: var(--accent); }
+
+/* One native modal owns focus and background inertness; content scrolls inside it. */
+.case-study-dialog { position: fixed; inset: 0; width: min(64rem, calc(100% - 3rem)); max-width: none; max-height: calc(100dvh - 3rem); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--border); border-radius: 1rem; background: var(--bg); color: var(--text); }
+.case-study-dialog::backdrop { background: rgb(0 0 0 / 78%); }
+.case-study-toolbar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 2rem; background: var(--bg); border-bottom: 1px solid var(--border); }
+.case-study-toolbar h2 { margin: 0; font-size: clamp(1.35rem, 3vw, 2rem); }
+.case-study-toolbar h2:focus { outline-offset: 4px; }
+.case-study-close { flex-shrink: 0; min-height: 2.75rem; padding: 0.5rem 0.8rem; border: 1px solid var(--accent); border-radius: 8px; background: transparent; color: var(--text); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.case-study-close:disabled { cursor: default; }
+.case-study-body { padding: 2rem; }
+.case-study-intro .lead { max-width: 46ch; }
+.case-study-section { margin-block: 3rem; }
+.case-study-section h3 { font-size: 1.35rem; line-height: 1.3; }
+.case-study-notice { max-width: 55ch; padding-left: 1rem; border-left: 2px solid var(--accent); color: var(--muted); }
+.case-study-video-prompt { padding: 2rem 1rem; text-align: center; border: 1px solid var(--border); border-radius: var(--radius); }
+.case-study-video-prompt p { margin: 0.75rem 0 0; font-size: 0.85rem; }
+.case-study-section:last-child { margin-bottom: 0; }
 
 .checks { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: 0.4rem; }
 .checks li { position: relative; padding-left: 1.6rem; }
@@ -306,10 +394,8 @@ img, video { max-width: 100%; display: block; }
 }
 .reveal.is-visible { opacity: 1; transform: none; }
 
-.panel-hover, .project, .steps li { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.panel-hover, .steps li { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .panel-hover:hover, .steps li:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
-.project-image img { transition: transform 0.5s ease; }
-.project:hover .project-image img { transform: scale(1.02); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -363,12 +449,18 @@ main { overflow-x: clip; }
   .steps { grid-template-columns: repeat(3, 1fr); }
   .hero-home { grid-template-columns: 1.4fr 0.9fr; gap: clamp(2.5rem, 5vw, 5rem); padding-block: 5rem 5.5rem; }
   .hero-portrait { justify-self: end; }
-  .project { display: grid; grid-template-columns: 1.2fr 1fr; }
-  .project-image { border-bottom: 0; border-right: 1px solid var(--border); display: grid; place-items: center; padding: 1.5rem; }
-  .project-image img { border-radius: var(--radius-small); border: 1px solid var(--border); }
-  .card-body { padding: 2rem; }
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
   .about { grid-template-columns: 1.4fr 1fr; gap: 4rem; }
   .contact-list { grid-template-columns: repeat(4, 1fr); }
   .diagram { grid-template-columns: 2fr 1fr; align-items: start; }
   .screenshots { grid-template-columns: 2fr 1fr; }
+}
+
+@media (max-width: 39.99rem) {
+  .case-study-dialog { width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .case-study-toolbar { padding: 1rem 1.25rem; gap: 0.75rem; }
+  .case-study-toolbar h2 { font-size: 1.25rem; }
+  .case-study-close { font-size: 0.75rem; padding-inline: 0.6rem; }
+  .case-study-body { padding: 1.5rem 1.25rem; }
+  .case-study-section.problem-section { padding: 1.25rem; }
 }
