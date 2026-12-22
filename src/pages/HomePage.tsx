@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
 import Hero from '../components/Hero.tsx'
 import SelectedWork from '../components/SelectedWork.tsx'
+import EngineeringLab from '../components/EngineeringLab.tsx'
 import {
-  about, contact, hero, links, services, site, skillsSection, workProcess,
+  about, contact, hero, links, services, site, workProcess,
 } from '../content.ts'
 
 export default function HomePage() {
@@ -64,17 +65,7 @@ export default function HomePage() {
           <h2>{about.title}</h2>
           {about.paragraphs.map((text) => <p key={text}>{text}</p>)}
         </div>
-        <div id="skills" className="reveal">
-          <h3>{skillsSection.title}</h3>
-          <dl className="skills">
-            {skillsSection.groups.map((g) => (
-              <div key={g.name}>
-                <dt>{g.name}</dt>
-                <dd>{g.items.join(' · ')}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <EngineeringLab />
       </section>
 
       <section id="contact" className="section container">

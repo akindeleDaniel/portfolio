@@ -1,0 +1,122 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { engineeringCategories, engineeringTools } from '../engineeringLabContent.ts'
+import { projects } from '../content.ts'
+import { projectHref } from '../projectExperience.ts'
+import { technologyLogos, type TechnologyName } from '../technologies.ts'
+import '../engineeringLab.css'
+
+function ToolLogo({ name }: { name?: TechnologyName }) {
+  if (!name) return null
+  const logo = technologyLogos[name]
+  const className = 'disc' in logo ? 'lab-logo-disc' : logo.invert ? 'lab-logo-invert' : undefined
+  return <img src={`/technology/${logo.file}`} className={className} data-technology={name} alt="" width="24" height="24" loading="lazy" />
+}
+
+export default function EngineeringLab() {
+  const location = useLocation()
+  const [category, setCategory] = useState(engineeringCategories[0].name)
+  const [selected, setSelected] = useState('React')
+  const [preview, setPreview] = useState<string | null>(null)
+  const [frontend, setFrontend] = useState<'React' | 'Next.js'>('React')
+  const pendingFocus = useRef<string | null>(null)
+  const toolButtons = useRef(new Map<string, HTMLButtonElement>())
+  const active = engineeringTools.find((tool) => tool.name === (preview ?? selected))!
+
+  useEffect(() => {
+    if (!pendingFocus.current) return
+    toolButtons.current.get(pendingFocus.current)?.focus({ preventScroll: true })
+    pendingFocus.current = null
+  }, [category, selected])
+
+  function selectTool(name: string, focus = false) {
+    const group = engineeringCategories.find((item) => item.tools.some((tool) => tool.name === name))!
+    setCategory(group.name)
+    setSelected(name)
+    setPreview(null)
+    if (name === 'React' || name === 'Next.js') setFrontend(name)
+    if (focus) {
+      if (selected === name && category === group.name) toolButtons.current.get(name)?.focus({ preventScroll: true })
+      else pendingFocus.current = name
+    }
+  }
+
+  return (
+    <section id="skills" className="engineering-lab" aria-labelledby="lab-heading">
+      <header className="lab-heading">
+        <h2 id="lab-heading">Under the hood.</h2>
+        <p>Explore the tools behind my projects, and how they work together.</p>
+      </header>
+
+      <div className="lab-categories" role="group" aria-label="Technology categories">
+        {engineeringCategories.map((group) => (
+          <button key={group.name} type="button" aria-pressed={category === group.name} aria-controls="lab-tools" onClick={() => selectTool(group.tools[0].name)}>{group.name}</button>
+        ))}
+      </div>
+
+      <div className="lab-workspace">
+        <div className="lab-explorer">
+          <div id="lab-tools" className="lab-tool-groups" onPointerLeave={() => setPreview(null)} onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setPreview(null)
+          }}>
+            {engineeringCategories.map((group) => (
+              <div key={group.name} className="lab-tool-group" aria-hidden={category !== group.name} inert={category !== group.name}>
+                <p className="lab-category-context">{group.context}</p>
+                <div className="lab-tools" role="group" aria-label={group.name}>
+                  {group.tools.map((tool) => (
+                    <button key={tool.name} ref={(element) => { if (element) toolButtons.current.set(tool.name, element); else toolButtons.current.delete(tool.name) }}
+                      type="button" aria-pressed={selected === tool.name} aria-controls="lab-details"
+                      data-preview={active.name === tool.name || undefined}
+                      data-related={active.related.some((connection) => connection.name === tool.name) || undefined}
+                      onPointerEnter={(event) => { if (event.pointerType === 'mouse') setPreview(tool.name) }}
+                      onFocus={() => setPreview(tool.name)} onClick={() => selectTool(tool.name)}>
+                      <ToolLogo name={tool.logo} /><span>{tool.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="lab-hint"><span className="lab-pointer-hint">Hover or focus to explore. Select to keep a tool open.</span><span className="lab-touch-hint">Swipe the categories. Tap a technology to see its details below.</span>{' '}Connected tools have a dotted border.</p>
+        </div>
+
+        <div id="lab-details" className="lab-details" role="region" aria-label="Technology details">
+          {engineeringTools.map((tool) => (
+            <article key={tool.name} className="lab-tool-detail" aria-hidden={active.name !== tool.name} inert={active.name !== tool.name}>
+              <h3><ToolLogo name={tool.logo} />{tool.name}</h3>
+              <p className="lab-purpose">{tool.purpose}</p>
+              <h4>How I use it</h4>
+              <p>{tool.usage}</p>
+              <h4>In my projects</h4>
+              <ul className="lab-projects">
+                {tool.projects.map((slug) => {
+                  const project = projects.find((item) => item.slug === slug)!
+                  return <li key={slug}><Link to={projectHref(location.search, slug)} state={{ projectOverlay: true }} aria-haspopup="dialog">{project.name}<span className="sr-only"> case study</span></Link></li>
+                })}
+              </ul>
+              <h4>Works with</h4>
+              <ul className="lab-connections">
+                {tool.related.map((connection) => <li key={connection.name}><button type="button" onClick={() => selectTool(connection.name, true)}>{connection.name}</button><span>{connection.reason}</span></li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+
+        <figure className="lab-flow">
+          <figcaption>One request, connected tools</figcaption>
+          <div className="lab-flow-path" role="group" aria-label="Illustrative request path">
+            {[{ name: frontend, label: 'Interface' }, { name: 'Express', label: 'API rules' }, { name: 'PostgreSQL', label: 'Data via Prisma' }].map((step) => (
+              <button key={step.label} type="button" data-active={active.name === step.name || undefined} onClick={() => selectTool(step.name, true)}>
+                <ToolLogo name={step.name as TechnologyName} /><strong>{step.name}</strong><span>{step.label}</span>
+              </button>
+            ))}
+          </div>
+          <p className="lab-flow-desktop-copy">Request → API → data. The response returns to the interface.</p>
+          <p className="lab-flow-desktop-copy">Illustrative path; no live requests. Choose React or Next.js above to explore each frontend approach.</p>
+          <p className="lab-flow-mobile-copy">Illustrative flow; no live requests. Responses return to the interface.</p>
+        </figure>
+      </div>
+      <p className="sr-only" role="status">Selected technology: {selected}.</p>
+    </section>
+  )
+}
