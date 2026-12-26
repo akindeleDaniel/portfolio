@@ -1,4 +1,18 @@
 /* Scoped to the project reader. Selected Work and the page shell stay unchanged. */
+@property --case-backdrop-opacity {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+.case-study-dialog::backdrop { opacity: var(--case-backdrop-opacity, 1); }
+.case-study-dialog[data-moving] { overflow: hidden; pointer-events: none; }
+.case-study-reader { min-width: 0; }
+.case-study-motion-preview {
+  position: fixed; z-index: 2; overflow: hidden; pointer-events: none;
+  border: 1px solid var(--border);
+}
+.case-study-motion-preview img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
 dialog.case-study-dialog[data-project] {
   --bg: #0c0e12;
   --surface: #13171b;
