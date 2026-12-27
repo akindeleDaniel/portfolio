@@ -1,9 +1,17 @@
 import { useEffect, useState, type RefObject } from 'react'
-import { activeProjectTheme, dominantProject, visibleProjectArea, type ProjectSlug } from './projectExperience.ts'
+import {
+  activeProjectTheme,
+  dominantProject,
+  visibleProjectArea,
+  type ProjectSlug,
+} from './projectExperience.ts'
 
 // Card measurements and one hit test, batched once per frame when needed.
 // Hit-testing again on scroll handles a stationary cursor as the page moves.
-export function watchProjectActivation(section: HTMLElement, onChange: (slug: ProjectSlug | null) => void) {
+export function watchProjectActivation(
+  section: HTMLElement,
+  onChange: (slug: ProjectSlug | null) => void,
+) {
   const cards = Array.from(section.querySelectorAll<HTMLElement>('.project'))
   const mobile = window.matchMedia('(max-width: 55.99rem), (hover: none), (pointer: coarse)')
   let touchActive = false
@@ -19,7 +27,7 @@ export function watchProjectActivation(section: HTMLElement, onChange: (slug: Pr
   }
   const projectOf = (element: Element | null) => {
     const card = element && cards.find((candidate) => candidate.contains(element))
-    return card ? card.dataset.project as ProjectSlug : null
+    return card ? (card.dataset.project as ProjectSlug) : null
   }
   const evaluate = () => {
     frame = null
@@ -37,12 +45,18 @@ export function watchProjectActivation(section: HTMLElement, onChange: (slug: Pr
     }
     const scores: Partial<Record<ProjectSlug, number>> = {}
     for (const card of cards) {
-      scores[card.dataset.project as ProjectSlug] = visibleProjectArea(card.getBoundingClientRect(), width, height, top)
+      scores[card.dataset.project as ProjectSlug] = visibleProjectArea(
+        card.getBoundingClientRect(),
+        width,
+        height,
+        top,
+      )
     }
     dominant = dominantProject(scores, dominant)
     const focusedElement = document.activeElement
     // A mouse-clicked link must not pin its old theme during subsequent scroll.
-    const focused = !touchActive && focusedElement?.matches(':focus-visible') ? projectOf(focusedElement) : null
+    const focused =
+      !touchActive && focusedElement?.matches(':focus-visible') ? projectOf(focusedElement) : null
     const hovered = pointer ? projectOf(document.elementFromPoint(pointer.x, pointer.y)) : null
     commit(activeProjectTheme(scores, focused, hovered, mobile.matches || touchActive, dominant))
   }
@@ -67,14 +81,19 @@ export function watchProjectActivation(section: HTMLElement, onChange: (slug: Pr
     pointer = null
     schedule()
   }
-  const touch = (event: PointerEvent) => { if (event.pointerType === 'touch') startTouch() }
+  const touch = (event: PointerEvent) => {
+    if (event.pointerType === 'touch') startTouch()
+  }
   const keyboard = (event: KeyboardEvent) => {
     if (event.key === 'Tab' || event.key.startsWith('Arrow')) {
       touchActive = false
       schedule()
     }
   }
-  const blur = () => { pointer = null; schedule() }
+  const blur = () => {
+    pointer = null
+    schedule()
+  }
 
   window.addEventListener('pointermove', move, { passive: true })
   window.addEventListener('pointerover', move, { passive: true })

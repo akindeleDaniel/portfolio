@@ -20,7 +20,8 @@ export default function Header() {
       }
     }
     const onPointer = (event: PointerEvent) => {
-      if (event.target instanceof Node && !headerElement.current?.contains(event.target)) setOpenOn(null)
+      if (event.target instanceof Node && !headerElement.current?.contains(event.target))
+        setOpenOn(null)
     }
     const desktop = window.matchMedia('(min-width: 56rem)')
     const onResize = () => setOpenOn(null)
@@ -35,13 +36,25 @@ export default function Header() {
   }, [open])
 
   return (
-    <header ref={headerElement} className={open ? 'header header-open' : 'header'} onBlur={(event) => {
-      if (!event.currentTarget.contains(event.relatedTarget)) setOpenOn(null)
-    }}>
-      <a className="skip-link" href="#main-content">Skip to content</a>
+    <header
+      ref={headerElement}
+      className={open ? 'header header-open' : 'header'}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpenOn(null)
+      }}
+    >
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <div className="container header-inner">
-        <Link to="/" className="brand" aria-label={`${site.name}, home`} onClick={() => setOpen(false)}>
-          {site.shortName}<span aria-hidden="true">.</span>
+        <Link
+          to="/"
+          className="brand"
+          aria-label={`${site.name}, home`}
+          onClick={() => setOpen(false)}
+        >
+          {site.shortName}
+          <span aria-hidden="true">.</span>
         </Link>
         <button
           ref={menuButton}
@@ -58,12 +71,19 @@ export default function Header() {
           <ul className="nav">
             {nav.map((item) => (
               <li key={item.href}>
-                <a href={item.href} onClick={() => setOpen(false)}>{item.label}</a>
+                <a href={item.href} onClick={() => setOpen(false)}>
+                  {item.label}
+                </a>
               </li>
             ))}
           </ul>
         </nav>
-        <a href={links.whatsapp} className="button button-small header-contact" target="_blank" rel="noreferrer">
+        <a
+          href={links.whatsapp}
+          className="button button-small header-contact"
+          target="_blank"
+          rel="noreferrer"
+        >
           {header.hireLabel}
         </a>
       </div>

@@ -15,14 +15,23 @@ export default function TechAgroBridgeCaseStudy({ project }: { project: Project 
       <section className="case-study-section">
         <h3>Built with</h3>
         <TechnologyStack items={caseStudyDetails.techagrobridge.technologies} />
-        <p>Local state: Zustand. Device persistence: AsyncStorage. Forms: React Hook Form. Styling: NativeWind with Tailwind CSS. Motion: React Native Reanimated.</p>
+        <p>
+          Local state: Zustand. Device persistence: AsyncStorage. Forms: React Hook Form. Styling:
+          NativeWind with Tailwind CSS. Motion: React Native Reanimated.
+        </p>
       </section>
       {techAgroBridge.sections.map((section) => (
         <section key={section.title} className="case-study-section">
           <h3>{section.title}</h3>
-          {section.paragraphs.map((text) => <p key={text}>{text}</p>)}
-          {section.title === 'Collection, batch management and traceability' && <ProjectWorkflow slug="techagrobridge" />}
-          {section.title === 'Architecture and local data' && <ProjectArchitecture architecture={caseStudyDetails.techagrobridge.architecture} />}
+          {section.paragraphs.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+          {section.title === 'Collection, batch management and traceability' && (
+            <ProjectWorkflow slug="techagrobridge" />
+          )}
+          {section.title === 'Architecture and local data' && (
+            <ProjectArchitecture architecture={caseStudyDetails.techagrobridge.architecture} />
+          )}
         </section>
       ))}
     </article>

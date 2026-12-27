@@ -1,7 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { activeProjectTheme, dominantProject, projectHref, projectSlugs, readProjectSlug } from '../src/projectExperience.ts'
+import {
+  activeProjectTheme,
+  dominantProject,
+  projectHref,
+  projectSlugs,
+  readProjectSlug,
+} from '../src/projectExperience.ts'
 import { caseStudyDetails } from '../src/caseStudyContent.ts'
 import { engineeringCategories, engineeringTools } from '../src/engineeringLabContent.ts'
 import { techAgroBridge } from '../src/techAgroBridgeContent.ts'
@@ -17,7 +23,10 @@ test('the third project participates in sharing, closing and theme selection', (
   assert.equal(dominantProject(scores, 'storehatch'), 'techagrobridge')
   assert.equal(dominantProject({ ...scores, 'prime-haven': 1100 }, 'techagrobridge'), 'prime-haven')
   assert.equal(activeProjectTheme(scores, null, 'techagrobridge', false, null), 'techagrobridge')
-  assert.equal(activeProjectTheme(scores, 'techagrobridge', 'prime-haven', false, null), 'techagrobridge')
+  assert.equal(
+    activeProjectTheme(scores, 'techagrobridge', 'prime-haven', false, null),
+    'techagrobridge',
+  )
   assert.equal(activeProjectTheme(scores, null, null, true, 'techagrobridge'), 'techagrobridge')
   assert.equal(dominantProject({}, 'techagrobridge'), null)
 })
@@ -25,7 +34,15 @@ test('the third project participates in sharing, closing and theme selection', (
 test('mobile and testing tools connect to the local prototype without backend associations', () => {
   const mobile = engineeringCategories.find((category) => category.name === 'Mobile development')
   assert(mobile)
-  for (const name of ['React Native', 'Expo', 'Expo Router', 'Zustand', 'AsyncStorage', 'Jest', 'React Native Testing Library']) {
+  for (const name of [
+    'React Native',
+    'Expo',
+    'Expo Router',
+    'Zustand',
+    'AsyncStorage',
+    'Jest',
+    'React Native Testing Library',
+  ]) {
     const tool = engineeringTools.find((tool) => tool.name === name)
     assert(tool, name)
     assert.deepEqual(tool.projects, ['techagrobridge'])
@@ -39,7 +56,10 @@ test('mobile and testing tools connect to the local prototype without backend as
   const details = caseStudyDetails.techagrobridge
   assert.equal(details.architecture.nodes.length, 6)
   assert(!details.technologies.includes('PostgreSQL'))
-  assert.match(details.architecture.nodes.find((node) => node.id === 'sync').responsibility, /no network transport/)
+  assert.match(
+    details.architecture.nodes.find((node) => node.id === 'sync').responsibility,
+    /no network transport/,
+  )
 })
 
 test('the case study keeps prototype boundaries explicit and assets stay local', () => {
@@ -54,7 +74,9 @@ test('the case study keeps prototype boundaries explicit and assets stay local',
     assert.doesNotMatch(svg, /<script|onload=|<foreignObject|https?:\/\/(?!www\.w3\.org)/i)
   }
   for (const size of [768, 1440]) {
-    const image = readFileSync(new URL(`../public/images/techagrobridge-showcase-${size}.webp`, import.meta.url))
+    const image = readFileSync(
+      new URL(`../public/images/techagrobridge-showcase-${size}.webp`, import.meta.url),
+    )
     assert.equal(image.toString('ascii', 0, 4), 'RIFF')
     assert.equal(image.toString('ascii', 8, 12), 'WEBP')
     assert(image.length < 250_000)

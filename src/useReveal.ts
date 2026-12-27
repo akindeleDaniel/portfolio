@@ -18,7 +18,9 @@ export function useReveal(path: string) {
             el.classList.add('is-visible')
             observer.unobserve(el)
             // Drop the stagger delay once shown, so hover effects are not delayed
-            setTimeout(() => { el.style.transitionDelay = '' }, 1200)
+            setTimeout(() => {
+              el.style.transitionDelay = ''
+            }, 1200)
           }
         }
       },

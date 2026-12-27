@@ -26,7 +26,9 @@ test('every architecture connection resolves to a distinct, selectable component
     }
     for (const node of project.architecture.nodes) {
       assert(node.responsibility.length > 0)
-      assert(project.architecture.edges.some((edge) => edge.from === node.id || edge.to === node.id))
+      assert(
+        project.architecture.edges.some((edge) => edge.from === node.id || edge.to === node.id),
+      )
     }
   }
 })
@@ -36,13 +38,24 @@ test('project stack mappings resolve to local SVG marks and Resend uses its offi
     for (const name of project.technologies) {
       const asset = technologyLogos[name]
       assert(asset, name)
-      const svg = readFileSync(new URL(`../public/technology/${asset.file}`, import.meta.url), 'utf8')
+      const svg = readFileSync(
+        new URL(`../public/technology/${asset.file}`, import.meta.url),
+        'utf8',
+      )
       assert.match(svg, /<svg/)
       assert.doesNotMatch(svg, /<script|onload=|<foreignObject/i)
     }
   }
   assert.equal(technologyLogos.Resend.invert, false)
   assert.equal(technologyLogos.Resend.disc, true)
-  const sources = JSON.parse(readFileSync(new URL('../public/technology/sources.json', import.meta.url), 'utf8').replace(/^\uFEFF/, ''))
-  assert.equal(sources.icons.find((icon) => icon.slug === 'resend').source, 'https://cdn.resend.com/brand/resend-icon-black.svg')
+  const sources = JSON.parse(
+    readFileSync(new URL('../public/technology/sources.json', import.meta.url), 'utf8').replace(
+      /^\uFEFF/,
+      '',
+    ),
+  )
+  assert.equal(
+    sources.icons.find((icon) => icon.slug === 'resend').source,
+    'https://cdn.resend.com/brand/resend-icon-black.svg',
+  )
 })

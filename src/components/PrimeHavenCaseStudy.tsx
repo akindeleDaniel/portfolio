@@ -17,18 +17,29 @@ export default function PrimeHavenCaseStudy({ project }: { project: Project }) {
       </section>
       {primeHaven.sections.map((section) => (
         <div key={section.title}>
-        <section className="case-study-section">
-          <h3>{section.title}</h3>
-          {section.paragraphs.map((text) => <p key={text}>{text}</p>)}
-          {section.title === 'How the system fits together' && <ProjectArchitecture architecture={caseStudyDetails['prime-haven'].architecture} />}
-        </section>
-        {section.title === 'The problem I explored' && (
           <section className="case-study-section">
-            <h3>The connected solution</h3>
-            <p>One implementation connects the public catalogue to the staff work behind it: preparing a draft, submitting it for review, publishing an eligible listing and recording the inquiries it receives. The backend keeps those boundaries authoritative across both portals.</p>
+            <h3>{section.title}</h3>
+            {section.paragraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+            {section.title === 'How the system fits together' && (
+              <ProjectArchitecture architecture={caseStudyDetails['prime-haven'].architecture} />
+            )}
           </section>
-        )}
-        {section.title === 'A controlled listing lifecycle' && <ProjectWorkflow slug="prime-haven" />}
+          {section.title === 'The problem I explored' && (
+            <section className="case-study-section">
+              <h3>The connected solution</h3>
+              <p>
+                One implementation connects the public catalogue to the staff work behind it:
+                preparing a draft, submitting it for review, publishing an eligible listing and
+                recording the inquiries it receives. The backend keeps those boundaries
+                authoritative across both portals.
+              </p>
+            </section>
+          )}
+          {section.title === 'A controlled listing lifecycle' && (
+            <ProjectWorkflow slug="prime-haven" />
+          )}
         </div>
       ))}
     </article>

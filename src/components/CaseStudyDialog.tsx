@@ -40,9 +40,16 @@ export default function CaseStudyDialog({ project, onRequestClose }: Props) {
     let frame: number | null = null
     const update = () => {
       frame = null
-      if (progress.current) progress.current.value = readingProgress(element.scrollTop, element.scrollHeight, element.clientHeight)
+      if (progress.current)
+        progress.current.value = readingProgress(
+          element.scrollTop,
+          element.scrollHeight,
+          element.clientHeight,
+        )
     }
-    const schedule = () => { if (frame === null) frame = requestAnimationFrame(update) }
+    const schedule = () => {
+      if (frame === null) frame = requestAnimationFrame(update)
+    }
     element.addEventListener('scroll', schedule, { passive: true })
     const resize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(schedule) : null
     resize?.observe(body)
@@ -85,7 +92,12 @@ export default function CaseStudyDialog({ project, onRequestClose }: Props) {
       heading.current?.focus({ preventScroll: true })
       if (!reduced.matches && typeof element.animate === 'function') {
         animation = animateCaseStudy(element, body, true, previousFrame)
-        void animation.finished.then(() => { if (!cancelled) animation?.cancel() }, () => {})
+        void animation.finished.then(
+          () => {
+            if (!cancelled) animation?.cancel()
+          },
+          () => {},
+        )
       }
     } else if (element.open) {
       const finish = () => {
@@ -113,7 +125,9 @@ export default function CaseStudyDialog({ project, onRequestClose }: Props) {
       } else finish()
     }
 
-    const finishMotion = () => { if (reduced.matches) animation?.finish() }
+    const finishMotion = () => {
+      if (reduced.matches) animation?.finish()
+    }
     const finishOnResize = () => animation?.finish()
     reduced.addEventListener('change', finishMotion)
     window.addEventListener('resize', finishOnResize)
@@ -128,14 +142,17 @@ export default function CaseStudyDialog({ project, onRequestClose }: Props) {
     }
   }, [project])
 
-  useEffect(() => () => {
-    dialog.current?.close()
-    const saved = returnPoint.current
-    if (saved) {
-      document.body.style.overflow = saved.overflow
-      document.body.style.paddingRight = saved.paddingRight
-    }
-  }, [])
+  useEffect(
+    () => () => {
+      dialog.current?.close()
+      const saved = returnPoint.current
+      if (saved) {
+        document.body.style.overflow = saved.overflow
+        document.body.style.paddingRight = saved.paddingRight
+      }
+    },
+    [],
+  )
 
   return (
     <dialog
@@ -144,12 +161,22 @@ export default function CaseStudyDialog({ project, onRequestClose }: Props) {
       data-project={displayed?.slug}
       data-closing={!project || undefined}
       aria-labelledby="case-study-title"
-      onClose={() => { if (!dialog.current?.open) setDisplayed(null) }}
-      onCancel={(event) => { event.preventDefault(); onRequestClose() }}
+      onClose={() => {
+        if (!dialog.current?.open) setDisplayed(null)
+      }}
+      onCancel={(event) => {
+        event.preventDefault()
+        onRequestClose()
+      }}
       onClick={(event) => {
         if (event.target !== event.currentTarget) return
         const rect = event.currentTarget.getBoundingClientRect()
-        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
+        if (
+          event.clientX < rect.left ||
+          event.clientX > rect.right ||
+          event.clientY < rect.top ||
+          event.clientY > rect.bottom
+        ) {
           onRequestClose()
         }
       }}
@@ -157,21 +184,65 @@ export default function CaseStudyDialog({ project, onRequestClose }: Props) {
       {displayed && (
         <div ref={reader} className="case-study-reader">
           <div className="case-study-toolbar">
-            <span ref={heading} id="case-study-title" tabIndex={-1}><span className="sr-only">{displayed.name}</span><ProjectBrand slug={displayed.slug} /></span>
-            <button type="button" className="case-study-close" onClick={onRequestClose} disabled={!project} aria-label={caseStudyUi.closeLabel} title={caseStudyUi.closeLabel}>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            <span ref={heading} id="case-study-title" tabIndex={-1}>
+              <span className="sr-only">{displayed.name}</span>
+              <ProjectBrand slug={displayed.slug} />
+            </span>
+            <button
+              type="button"
+              className="case-study-close"
+              onClick={onRequestClose}
+              disabled={!project}
+              aria-label={caseStudyUi.closeLabel}
+              title={caseStudyUi.closeLabel}
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
             </button>
-            <progress ref={progress} className="case-reading-progress" value={0} max={100} aria-label="Case study reading progress" />
+            <progress
+              ref={progress}
+              className="case-reading-progress"
+              value={0}
+              max={100}
+              aria-label="Case study reading progress"
+            />
           </div>
           <div ref={content} className="case-study-content">
-          <Suspense fallback={<p className="case-study-body" role="status">{caseStudyUi.loadingLabel}</p>}>
-            {displayed.slug === 'storehatch'
-              ? <StoreHatchCaseStudy project={displayed} />
-              : displayed.slug === 'techagrobridge'
-              ? <TechAgroBridgeCaseStudy project={displayed} />
-              : <PrimeHavenCaseStudy project={displayed} />}
-          </Suspense>
-          <footer className="case-study-footer"><button type="button" className="button button-ghost" onClick={onRequestClose} disabled={!project}>Back to selected work</button></footer>
+            <Suspense
+              fallback={
+                <p className="case-study-body" role="status">
+                  {caseStudyUi.loadingLabel}
+                </p>
+              }
+            >
+              {displayed.slug === 'storehatch' ? (
+                <StoreHatchCaseStudy project={displayed} />
+              ) : displayed.slug === 'techagrobridge' ? (
+                <TechAgroBridgeCaseStudy project={displayed} />
+              ) : (
+                <PrimeHavenCaseStudy project={displayed} />
+              )}
+            </Suspense>
+            <footer className="case-study-footer">
+              <button
+                type="button"
+                className="button button-ghost"
+                onClick={onRequestClose}
+                disabled={!project}
+              >
+                Back to selected work
+              </button>
+            </footer>
           </div>
         </div>
       )}

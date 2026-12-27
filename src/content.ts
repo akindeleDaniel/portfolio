@@ -1,14 +1,10 @@
 // All text on the site lives here. Edit this file, not the components.
-import { shortTimeSince, type YearMonth } from './experience.ts'
 import type { ProjectSlug } from './projectExperience.ts'
 // Code snippets live as plain text files so backticks in the code need no escaping.
 import splitPaymentCode from './snippets/split-payment.ts.txt?raw'
 import settlementCode from './snippets/settlement.ts.txt?raw'
 import strikeRuleCode from './snippets/strike-rule.ts.txt?raw'
 import strikeTestCode from './snippets/strike-test.ts.txt?raw'
-
-// The month you started coding. Your experience is worked out from this on every visit.
-const codingSince: YearMonth = { year: 2025, month: 9 }
 
 export const site = {
   name: 'Daniel Akindele Ojo',
@@ -58,15 +54,14 @@ export const hero = {
   workLabel: 'Explore my work',
   cvLabel: 'Download CV',
   caseStudyLabel: 'See StoreHatch',
-  photo: { src: '/images/portfolio-image.jpg', alt: 'Daniel Akindele Ojo', width: 2189, height: 1685 } as Image,
+  photo: {
+    src: '/images/portfolio-image.jpg',
+    alt: 'Daniel Akindele Ojo',
+    width: 2189,
+    height: 1685,
+  } as Image,
   initials: 'DA',
   callLabel: 'Book a call',
-  stats: [
-    { value: shortTimeSince(codingSince), label: 'of hands-on coding experience' },
-    { value: 'Live', label: 'StoreHatch, since November 2026' },
-    { value: '257', label: 'automated tests on real PostgreSQL' },
-    { value: '2', label: 'payment providers: Paystack and Flutterwave' },
-  ],
 }
 
 export type Project = {
@@ -103,8 +98,7 @@ export const projects: Project[] = [
     slug: 'storehatch',
     name: 'StoreHatch',
     label: 'Live product · Built and run by me',
-    summary:
-      'An online marketplace with seller shops, a shared cart and split payments.',
+    summary: 'An online marketplace with seller shops, a shared cart and split payments.',
     highlights: [
       'Paystack and Flutterwave split payments',
       'One cart across many shops',
@@ -116,7 +110,8 @@ export const projects: Project[] = [
     liveUrl: 'https://storehatch.app',
     image: {
       src: '/images/storehatch-showcase-1440.webp',
-      srcSet: '/images/storehatch-showcase-768.webp 768w, /images/storehatch-showcase-1440.webp 1440w',
+      srcSet:
+        '/images/storehatch-showcase-768.webp 768w, /images/storehatch-showcase-1440.webp 1440w',
       alt: 'StoreHatch marketplace shown on a laptop, tablet and phone',
       width: 1440,
       height: 900,
@@ -126,12 +121,14 @@ export const projects: Project[] = [
     slug: 'techagrobridge',
     name: 'TechAgroBridge',
     label: 'Client project · Interactive mobile prototype',
-    summary: 'A mobile agricultural prototype connecting farmer records, field reviews, collection and batch traceability.',
+    summary:
+      'A mobile agricultural prototype connecting farmer records, field reviews, collection and batch traceability.',
     tags: ['React Native', 'Expo', 'Expo Router', 'TypeScript', 'Zustand'],
     href: '/?project=techagrobridge#projects',
     image: {
       src: '/images/techagrobridge-showcase-1440.webp',
-      srcSet: '/images/techagrobridge-showcase-768.webp 768w, /images/techagrobridge-showcase-1440.webp 1440w',
+      srcSet:
+        '/images/techagrobridge-showcase-768.webp 768w, /images/techagrobridge-showcase-1440.webp 1440w',
       alt: 'TechAgroBridge agricultural mobile prototype presented across phone mockups',
       width: 1440,
       height: 1080,
@@ -149,7 +146,8 @@ export const projects: Project[] = [
     codeUrl: 'https://github.com/akindeleDaniel/prime-haven',
     image: {
       src: '/images/prime-haven-showcase-1440.webp',
-      srcSet: '/images/prime-haven-showcase-768.webp 768w, /images/prime-haven-showcase-1440.webp 1440w',
+      srcSet:
+        '/images/prime-haven-showcase-768.webp 768w, /images/prime-haven-showcase-1440.webp 1440w',
       alt: 'Prime Haven property discovery website shown on a laptop and phone',
       width: 1440,
       height: 900,
@@ -170,7 +168,8 @@ export const caseStudyUi = {
 // Tests were inspected, not run; no counts or operational outcomes are claimed.
 export const primeHaven = {
   tagline: 'Property discovery, listing workflows and inquiry management in one platform.',
-  notice: 'Self-directed concept project for a fictional Nigerian agency. Listings are fictional; this is not commissioned client work or an operating real estate business.',
+  notice:
+    'Self-directed concept project for a fictional Nigerian agency. Listings are fictional; this is not commissioned client work or an operating real estate business.',
   sections: [
     {
       title: 'The problem I explored',
@@ -208,49 +207,127 @@ export const primeHaven = {
       ],
     },
   ],
-  stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'Zod', 'Cloudinary', 'Resend'],
+  stack: [
+    'Next.js',
+    'React',
+    'TypeScript',
+    'Tailwind CSS',
+    'Node.js',
+    'Express',
+    'Prisma',
+    'PostgreSQL',
+    'Zod',
+    'Cloudinary',
+    'Resend',
+  ],
 }
 
 export const services = {
-  label: 'Services',
-  title: 'What I can build for you',
+  title: 'A useful product.\nA clear next step.',
+  intro:
+    'Whether you are testing an idea or improving an existing product, we start with the part that needs to work.',
   items: [
     {
-      name: 'Online stores and marketplaces',
-      text: 'Product pages, carts, checkout, orders and seller dashboards.',
+      id: 'mvp',
+      name: 'Startup MVPs',
+      text: 'Turn a broad idea into a focused first product. Define the essential journey, build it end to end and give people something they can try.',
+      outcome: 'A smaller scope, with the important parts connected.',
+      illustration: 'An idea becomes a connected, usable product.',
     },
     {
-      name: 'Payments',
-      text: 'Paystack and Flutterwave checkout, split payments and webhooks.',
+      id: 'web',
+      name: 'Web platforms',
+      text: 'Connect the public experience to the work behind it: online stores, property discovery, dashboards and the tools your team needs to manage them.',
+      outcome: 'An interface for your customers. A workflow for your team.',
+      illustration: 'A public website connects to the team workspace behind it.',
     },
     {
-      name: 'Business websites',
-      text: 'Fast, mobile-first sites with booking or enquiry forms, on your own domain.',
+      id: 'prototype',
+      name: 'Prototypes',
+      text: 'Explore a product before committing to a production build. Test navigation, role-based journeys and connected interactions with an interactive prototype.',
+      outcome: 'A working conversation about what to build next.',
+      illustration:
+        'A planned journey connects interface wireframes into an interactive prototype.',
     },
     {
-      name: 'Dashboards and admin tools',
-      text: 'Logins, tables and charts so you can run your business from one place.',
+      id: 'mobile',
+      name: 'Mobile apps',
+      text: 'Build mobile interfaces with React Native and Expo, connecting navigation, forms and application workflows around the way people use their phones.',
+      outcome: 'A mobile experience shaped around the task at hand.',
+      illustration: 'Connected phone screens demonstrate a complete mobile journey.',
     },
-  ],
+    {
+      id: 'integrations',
+      name: 'Integrations & automation',
+      text: 'Connect payments, notifications and application workflows so the next step does not depend on someone moving information by hand.',
+      outcome: 'Connected tools, with clear rules and failure handling.',
+      illustration: 'An application event passes through checks and reaches the next tool.',
+    },
+  ] as const,
+  note: 'Scope, cost and delivery are agreed after discovery. You get working previews, clear technical decisions and an agreed handover.',
 }
 
 export const workProcess = {
-  label: 'How I work',
-  title: 'From first message to launch',
+  title: 'Good products take shape.\nOne decision at a time.',
+  intro:
+    'Explore how the pieces come together. The work starts with understanding the problem, not choosing a framework.',
+  illustrationLabel: 'An illustrative product assembled across four development stages',
+  example: 'A booking tool',
+  exampleNote: 'An illustrative build, not a client project.',
   steps: [
     {
-      name: 'We talk',
-      text: 'You tell me what you need on WhatsApp or a call. I ask questions, then send a clear plan, price and timeline.',
+      id: 'understand',
+      name: 'Understand',
+      text: 'We clarify the problem, the people using the product and what the first version needs to do.',
+      output: 'A shared problem and a clear first priority.',
+      assembly: 'Start with the person and the job they need to do.',
     },
     {
-      name: 'I build',
-      text: 'I build in small steps and share a live preview link, so you see progress and give feedback as we go.',
+      id: 'plan',
+      name: 'Plan',
+      text: 'We map the journey and agree the scope, approach, cost and delivery plan.',
+      output: 'An agreed scope, structure and delivery plan.',
+      assembly: 'Give the journey a structure before building the interface.',
     },
     {
-      name: 'Launch and support',
-      text: 'I put it live on your domain, show you how to use it, and stay available for fixes and changes.',
+      id: 'build',
+      name: 'Build',
+      text: 'I connect the interface, data and rules, sharing working previews for feedback and testing.',
+      output: 'A working product to review and test together.',
+      assembly: 'Connect the interface, available times and booking action.',
     },
-  ],
+    {
+      id: 'launch',
+      name: 'Launch',
+      text: 'We check the journeys, deploy or hand over the prototype, and agree access, documentation and support.',
+      output: 'A checked delivery and a clear handover.',
+      assembly: 'Check the complete journey and prepare it for handover.',
+    },
+  ] as const,
+  demo: {
+    notes: [
+      { heading: 'The person', text: 'Someone booking an appointment.' },
+      { heading: 'The friction', text: 'Too much back-and-forth to find a time.' },
+      { heading: 'The first journey', text: 'Choose a service. Find a time. Confirm.' },
+    ],
+    workspace: 'Booking workspace',
+    navigation: ['Overview', 'Appointments', 'Services'],
+    heading: 'Make room for the next booking.',
+    subheading: 'One place for services, available times and confirmations.',
+    days: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+    schedule: 'Available times',
+    times: ['09:00', '11:30', '14:00'],
+    action: 'Confirm booking',
+    confirmation: 'Booking confirmed',
+    confirmationNote: 'The selected time is reserved in this illustrative interface.',
+    completion: ['Journey checked', 'Access prepared', 'Handover documented'],
+    sceneLabels: [
+      'Discovery notes',
+      'Interface wireframe',
+      'Connected interface',
+      'Completed product',
+    ],
+  },
 }
 
 export const skillsSection = {
@@ -258,30 +335,41 @@ export const skillsSection = {
   groups: [
     { name: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Responsive, mobile-first UI'] },
     { name: 'Backend', items: ['Node.js', 'Express', 'Prisma', 'PostgreSQL', 'REST APIs'] },
-    { name: 'Payments', items: ['Paystack', 'Flutterwave', 'Split payments to sellers', 'Webhooks'] },
-    { name: 'Hosting and ops', items: ['Cloudflare Pages, DNS and Workers', 'Render', 'ZeptoMail'] },
+    {
+      name: 'Payments',
+      items: ['Paystack', 'Flutterwave', 'Split payments to sellers', 'Webhooks'],
+    },
+    {
+      name: 'Hosting and ops',
+      items: ['Cloudflare Pages, DNS and Workers', 'Render', 'ZeptoMail'],
+    },
     { name: 'Testing', items: ['Automated tests against a real PostgreSQL database'] },
   ],
 }
 
 export const about = {
-  label: 'About',
-  title: 'A developer who ships and runs real products',
+  title: 'I like understanding\nwhy things work.',
+  introduction: `I'm ${site.name}, an IT student and full-stack developer based in ${site.location}.`,
   paragraphs: [
-    `I'm ${site.name}, a full-stack developer based in ${site.location}.`,
-    'I like building the parts of a product that have to be right: payments, money owed to sellers, rules that decide who gets blocked. StoreHatch taught me to ship a real product end to end, from the database and payment providers to DNS and email, and to back it with tests.',
-    'I am open to remote roles and freelance work. If you need an online store, a booking site, a dashboard or a payment flow, I can build it and keep it running.',
+    'I like the questions behind the interface: where a payment ends up, who can change a record, and what happens when an action arrives twice. Building and running StoreHatch taught me to follow those details through the system and test the rules.',
+    'With TechAgroBridge, the challenge was making field records, reviews and collection understandable in a mobile prototype. I enjoy turning connected problems into something people can use and discuss.',
   ],
+  closing:
+    'I am open to remote roles and freelance projects where thoughtful implementation and clear communication matter.',
+  photo: hero.photo,
+  photoCaption: 'Daniel Akindele Ojo · Niger State, Nigeria',
 }
 
 export const contact = {
   label: 'Contact',
-  title: 'Have a project or a role in mind?',
-  intro: 'The fastest way to reach me is WhatsApp. Email works too.',
+  title: 'What are you\nbuilding next?',
+  intro:
+    'An idea to explore, a product to improve, or a role to talk about. Tell me where you are starting.',
   whatsappLabel: 'Message me on WhatsApp',
   emailLabel: 'Send an email',
   callLabel: 'Book a call',
   timezoneText: `I work remotely from Nigeria, on ${site.timezone}.`,
+  closing: 'Every useful product starts with a conversation.',
   items: [
     { label: 'WhatsApp', value: '+234 704 673 5408', href: links.whatsapp },
     { label: 'Email', value: links.email, href: `mailto:${links.email}` },
@@ -312,7 +400,8 @@ export const storehatch = {
   // Add a poster (a still shown before it plays) as public/videos/storehatch-demo-poster.webp and set poster.
   video: {
     src: '/videos/storehatch-demo.mp4',
-    caption: 'A quick tour: shops, one cart across shops, paying one shop at a time, the shopping list, seller and admin tools.',
+    caption:
+      'A quick tour: shops, one cart across shops, paying one shop at a time, the shopping list, seller and admin tools.',
   } as null | { src: string; poster?: string; caption: string },
 
   overview: {
@@ -364,7 +453,10 @@ export const storehatch = {
     title: 'How it fits together',
     nodes: [
       { name: 'Buyers and sellers', detail: 'Browser, on shopname.storehatch.app' },
-      { name: 'Cloudflare', detail: 'Pages hosts the React app; DNS and Workers handle the domain and shop addresses' },
+      {
+        name: 'Cloudflare',
+        detail: 'Pages hosts the React app; DNS and Workers handle the domain and shop addresses',
+      },
       { name: 'API on Render', detail: 'Node.js, Express and Prisma' },
       { name: 'PostgreSQL', detail: 'Shops, products, orders, complaints and strikes' },
     ],
@@ -382,8 +474,18 @@ export const storehatch = {
   stack: {
     title: 'Tech',
     items: [
-      'React', 'TypeScript', 'Vite', 'Node.js', 'Express', 'Prisma', 'PostgreSQL',
-      'Paystack', 'Flutterwave', 'Cloudflare Pages, DNS and Workers', 'Render', 'ZeptoMail',
+      'React',
+      'TypeScript',
+      'Vite',
+      'Node.js',
+      'Express',
+      'Prisma',
+      'PostgreSQL',
+      'Paystack',
+      'Flutterwave',
+      'Cloudflare Pages, DNS and Workers',
+      'Render',
+      'ZeptoMail',
     ],
   },
 

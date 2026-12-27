@@ -11,7 +11,9 @@ export default function NotFoundPage() {
     <section className="hero container">
       <h1>{notFound.title}</h1>
       <p className="lead">{notFound.text}</p>
-      <Link to="/" className="button">{notFound.backLabel}</Link>
+      <Link to="/" className="button">
+        {notFound.backLabel}
+      </Link>
     </section>
   )
 }

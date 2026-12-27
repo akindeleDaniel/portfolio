@@ -39,12 +39,17 @@ export default function ProjectCard({ project, active }: Props) {
         </Link>
       )}
       <div className="project-copy">
-        <h3 id={`project-title-${project.slug}`}><ProjectBrand slug={project.slug} iconOnly />{project.name}</h3>
+        <h3 id={`project-title-${project.slug}`}>
+          <ProjectBrand slug={project.slug} iconOnly />
+          {project.name}
+        </h3>
         {project.label && <p className="project-status">{project.label}</p>}
         <p>{project.summary}</p>
         <div className="project-actions">
           {project.liveUrl && (
-            <a href={project.liveUrl} className="button" target="_blank" rel="noreferrer">{caseStudyUi.liveLabel}</a>
+            <a href={project.liveUrl} className="button" target="_blank" rel="noreferrer">
+              {caseStudyUi.liveLabel}
+            </a>
           )}
           <Link
             id={`case-study-${project.slug}`}
@@ -52,7 +57,10 @@ export default function ProjectCard({ project, active }: Props) {
             state={{ projectOverlay: true }}
             className="project-case-link"
             aria-haspopup="dialog"
-          >{caseStudyUi.openLabel}<span className="sr-only">: {project.name}</span></Link>
+          >
+            {caseStudyUi.openLabel}
+            <span className="sr-only">: {project.name}</span>
+          </Link>
         </div>
       </div>
     </article>

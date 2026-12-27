@@ -1,0 +1,470 @@
+/* Persistent layers assemble the same illustrative product across all stages. */
+.assembly-board {
+  position: relative;
+  height: 27rem;
+  overflow: hidden;
+  background: #101519;
+  border: 1px solid #303b38;
+  border-radius: 0.65rem;
+}
+.assembly-scene-label {
+  position: absolute;
+  top: 1rem;
+  left: 1.25rem;
+  color: #b4c0b6;
+  font-size: 0.7rem;
+}
+.assembly-notes {
+  position: absolute;
+  inset: 18% 7% 12%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5%;
+  transition:
+    opacity 400ms ease,
+    transform 550ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.assembly-note-connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.assembly-note-connections path {
+  fill: none;
+  stroke: #77915b;
+  stroke-width: 2;
+  stroke-dasharray: 5 6;
+}
+.assembly-note {
+  position: relative;
+  width: 29%;
+  max-width: 14rem;
+  min-height: 10.5rem;
+  padding: 1.25rem;
+  border: 1px solid #55634c;
+  background: #20291c;
+  border-radius: 3px;
+  transform: rotate(-5deg);
+  box-shadow: 0 12px 20px #0003;
+}
+.assembly-note:nth-of-type(2) {
+  background: #1e292a;
+  border-color: #4d6866;
+  transform: translateY(1.5rem) rotate(4deg);
+}
+.assembly-note:nth-of-type(3) {
+  transform: translateY(-0.5rem) rotate(-2deg);
+}
+.assembly-note > span {
+  display: block;
+  color: #c4f36b;
+  font-size: 0.7rem;
+  margin-bottom: 0.75rem;
+}
+.assembly-note > strong {
+  display: block;
+  color: #f2f3ed;
+  font-size: clamp(0.85rem, 1.5vw, 1.15rem);
+  line-height: 1.6;
+  font-weight: 500;
+}
+.assembly-note > i {
+  display: block;
+  width: 65%;
+  height: 2px;
+  margin-top: 1rem;
+  background: #79906a;
+  opacity: 0.5;
+}
+.assembly-note > i + i {
+  margin-top: 0.5rem;
+  width: 45%;
+}
+.assembly-browser {
+  position: absolute;
+  inset: 14% 6% 12%;
+  overflow: hidden;
+  background: #141d1b;
+  border: 1px solid #4f665b;
+  border-radius: 0.65rem;
+  opacity: 0;
+  transform: translateY(28px) scale(0.94);
+  transition:
+    opacity 350ms ease,
+    transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 350ms ease;
+}
+.assembly-chrome {
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-inline: 0.85rem;
+  background: #202c26;
+  border-bottom: 1px solid #394b40;
+}
+.assembly-chrome > span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #82968a;
+}
+.assembly-chrome > i {
+  margin: auto;
+  color: #a7b0ac;
+  font-size: 0.65rem;
+  font-style: normal;
+}
+.assembly-chrome > b {
+  width: 10px;
+  height: 10px;
+  border: 1px solid #82968a;
+  border-radius: 50%;
+}
+.assembly-interface {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  height: calc(100% - 2rem);
+}
+.assembly-sidebar {
+  padding: 1rem 0.75rem;
+  border-right: 1px solid #394b40;
+}
+.assembly-brand {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  height: 1.5rem;
+  margin-bottom: 1rem;
+}
+.assembly-brand i {
+  width: 5px;
+  height: 10px;
+  background: #c4f36b;
+  border-radius: 2px;
+}
+.assembly-brand i:nth-child(2) {
+  height: 18px;
+}
+.assembly-brand i:nth-child(3) {
+  height: 14px;
+}
+.assembly-sidebar > span {
+  display: block;
+  margin-block: 0.4rem;
+  padding: 0.3rem;
+  font-size: 0.65rem;
+  color: #a7b0ac;
+}
+.assembly-sidebar > span:nth-of-type(2) {
+  background: #263821;
+  color: #c4f36b;
+  border-radius: 3px;
+}
+.assembly-main {
+  padding: 1.15rem 1.5rem;
+  min-width: 0;
+}
+.assembly-app-heading strong {
+  display: block;
+  color: #f2f3ed;
+  font-weight: 600;
+  font-size: clamp(0.9rem, 1.6vw, 1.25rem);
+}
+.assembly-app-heading p {
+  margin: 0.4rem 0 0;
+  color: #a7b0ac;
+  font-size: 0.65rem;
+}
+.assembly-app-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.assembly-calendar > span {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.65rem;
+  color: #b4c0b6;
+}
+.assembly-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.2rem;
+}
+.assembly-calendar-grid > i,
+.assembly-calendar-grid > b {
+  display: grid;
+  place-items: center;
+  min-height: 1.5rem;
+  font-size: 0.6rem;
+  font-weight: 400;
+  font-style: normal;
+  color: #b4c0b6;
+  border-radius: 3px;
+}
+.assembly-calendar-grid > b {
+  background: #1e2b24;
+}
+.assembly-calendar-grid > b[data-selected] {
+  background: #c4f36b;
+  color: #0c0e12;
+}
+.assembly-service-preview {
+  height: 2.75rem;
+  padding: 0.5rem;
+  border: 1px solid #394b40;
+  border-radius: 4px;
+}
+.assembly-service-preview > i {
+  float: left;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 0.5rem;
+  border-radius: 4px;
+  background: #627e4b;
+}
+.assembly-service-preview > span {
+  display: block;
+  width: 75%;
+  height: 3px;
+  margin: 0.35rem 0;
+  background: #82968a;
+}
+.assembly-service-preview > span:last-child {
+  width: 50%;
+  opacity: 0.5;
+}
+.assembly-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-block: 0.8rem;
+}
+.assembly-times > span {
+  padding: 0.35rem;
+  border: 1px solid #52634f;
+  border-radius: 3px;
+  font-size: 0.6rem;
+  color: #b4c0b6;
+}
+.assembly-times > span:nth-child(2) {
+  border-color: #c4f36b;
+  color: #c4f36b;
+}
+.assembly-booking-action {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 4px;
+  background: #c4f36b;
+  color: #0c0e12;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+.assembly-booking-action > svg {
+  opacity: 0;
+  width: 0;
+  transition:
+    width 300ms ease,
+    opacity 300ms ease;
+}
+.assembly-confirmation {
+  position: absolute;
+  right: 3%;
+  bottom: 19%;
+  width: 14rem;
+  padding: 1.2rem;
+  border: 1px solid #6a8753;
+  border-radius: 0.65rem;
+  background: #202e21;
+  opacity: 0;
+  transform: translateX(30px) scale(0.9);
+  transition:
+    opacity 350ms ease,
+    transform 550ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  box-shadow: 0 15px 25px #0004;
+}
+.assembly-check {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid #647e4d;
+  background: #33452a;
+  border-radius: 50%;
+  color: #c4f36b;
+  margin-bottom: 0.75rem;
+}
+.assembly-confirmation > strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.assembly-confirmation > p {
+  margin: 0.4rem 0 0;
+  color: #b4c0b6;
+  font-size: 0.65rem;
+  line-height: 1.7;
+}
+.assembly-completion {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 4%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 350ms ease,
+    transform 400ms ease;
+}
+.assembly-completion > span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #c4f36b;
+  font-size: 0.65rem;
+}
+.workshop-product:not([data-stage='0']) .assembly-notes {
+  opacity: 0;
+  transform: translateY(-20px) scale(0.9);
+}
+.workshop-product:not([data-stage='0']) .assembly-browser {
+  opacity: 1;
+  transform: none;
+}
+/* The plan exposes the very same layout as an outlined wireframe. */
+.workshop-product[data-stage='1'] .assembly-browser {
+  background: #13181c;
+  border-style: dashed;
+  border-color: #7b8e97;
+}
+.workshop-product[data-stage='1'] .assembly-chrome,
+.workshop-product[data-stage='1'] .assembly-calendar-grid > b,
+.workshop-product[data-stage='1'] .assembly-times > span,
+.workshop-product[data-stage='1'] .assembly-booking-action,
+.workshop-product[data-stage='1'] .assembly-sidebar > span {
+  background: transparent;
+  color: #b3c2c5;
+  border: 1px dashed #6f858d;
+}
+.workshop-product[data-stage='1'] .assembly-brand i,
+.workshop-product[data-stage='1'] .assembly-service-preview > i {
+  background: #526974;
+}
+.workshop-product[data-stage='3'] .assembly-browser {
+  transform: translateX(-4%) scale(0.92);
+  border-color: #8caf66;
+}
+.workshop-product[data-stage='3'] .assembly-confirmation,
+.workshop-product[data-stage='3'] .assembly-completion {
+  opacity: 1;
+  transform: none;
+}
+.workshop-product[data-stage='3'] .assembly-booking-action > svg {
+  width: 16px;
+  opacity: 1;
+}
+@media (max-width: 39.99rem) {
+  .assembly-board {
+    height: 25rem;
+  }
+  .assembly-notes {
+    inset: 15% 7% 5%;
+    display: block;
+  }
+  .assembly-note {
+    width: 75%;
+    max-width: none;
+    min-height: 5.5rem;
+    padding: 0.7rem 1rem;
+  }
+  .assembly-note > span {
+    margin-bottom: 0.25rem;
+    font-size: 0.6rem;
+  }
+  .assembly-note > strong {
+    font-size: 0.8rem;
+  }
+  .assembly-note > i {
+    display: none;
+  }
+  .assembly-note:nth-of-type(2) {
+    margin-left: 23%;
+    transform: translateY(-0.2rem) rotate(3deg);
+  }
+  .assembly-note:nth-of-type(3) {
+    transform: translateY(-0.3rem) rotate(-3deg);
+  }
+  .assembly-browser {
+    inset: 14% 4% 15%;
+  }
+  .assembly-interface {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .assembly-sidebar {
+    display: none;
+  }
+  .assembly-main {
+    padding: 0.9rem;
+  }
+  .assembly-app-heading strong {
+    font-size: 0.9rem;
+  }
+  .assembly-app-heading p {
+    font-size: 0.6rem;
+  }
+  .assembly-app-body {
+    gap: 0.75rem;
+  }
+  .assembly-calendar-grid > b {
+    min-height: 1.3rem;
+  }
+  .assembly-times > span {
+    font-size: 0.55rem;
+    padding: 0.2rem;
+  }
+  .assembly-booking-action {
+    font-size: 0.55rem;
+    padding: 0.4rem;
+  }
+  .assembly-confirmation {
+    bottom: 16%;
+    right: 3%;
+    width: 10rem;
+    padding: 0.75rem;
+  }
+  .assembly-confirmation > p {
+    display: none;
+  }
+  .assembly-check {
+    width: 1.7rem;
+    height: 1.7rem;
+    margin-bottom: 0.5rem;
+  }
+  .assembly-completion {
+    gap: 0.2rem 0.65rem;
+    bottom: 3%;
+  }
+  .assembly-completion > span {
+    font-size: 0.55rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .assembly-board *,
+  .assembly-board *::before,
+  .assembly-board *::after {
+    transition: none;
+    animation: none;
+  }
+}

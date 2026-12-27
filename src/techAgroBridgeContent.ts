@@ -2,7 +2,8 @@
 // Public summary only: no internal documents, staff identities or seed records.
 export const techAgroBridge = {
   tagline: 'From Field to Insight.',
-  notice: 'Client project · Interactive mobile prototype. Built for stakeholder exploration and product validation before MVP development. All programme records and staff accounts are fictional. This is not a production agricultural service.',
+  notice:
+    'Client project · Interactive mobile prototype. Built for stakeholder exploration and product validation before MVP development. All programme records and staff accounts are fictional. This is not a production agricultural service.',
   sections: [
     {
       title: 'Requirements discovery and product planning',

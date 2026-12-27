@@ -1,0 +1,497 @@
+/* Batch 4 stays Obsidian/lime even while a project world is leaving view. */
+.hero-home + .selected-work {
+  padding-top: clamp(1rem, 2.5vw, 2rem);
+}
+.services-section,
+.workshop-section,
+.about-section,
+.contact-finale {
+  --accent: #c4f36b;
+  --accent-soft: #222d1b;
+  --accent-text: #0c0e12;
+}
+.editorial-heading {
+  display: grid;
+  gap: 1rem 3rem;
+  margin-bottom: 1.75rem;
+}
+.section.services-section,
+.section.workshop-section,
+.section.about-section,
+.section.lab-section {
+  padding-block: clamp(2rem, 3.5vw, 3rem);
+}
+.editorial-heading h2,
+.about-copy h2 {
+  white-space: pre-line;
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  line-height: 1.13;
+  letter-spacing: -0.055em;
+}
+.editorial-heading h2 {
+  margin: 0;
+}
+.editorial-heading > p {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--muted);
+  align-self: end;
+  font-size: 0.95rem;
+}
+
+/* Editorial rows: the illustration shows a different connected outcome each time. */
+.service-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+.service-copy h3 {
+  font-size: clamp(1.3rem, 2.3vw, 1.7rem);
+  letter-spacing: -0.035em;
+}
+.service-copy > p {
+  max-width: 53ch;
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.service-copy .service-outcome {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.8rem;
+}
+.service-scene {
+  width: min(100%, 25rem);
+  margin: 0;
+  justify-self: center;
+}
+.service-illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: #74847e;
+}
+.service-illustration .scene-fill {
+  fill: #18221c;
+  stroke: #4b604c;
+}
+.service-illustration .scene-accent {
+  color: var(--accent);
+  stroke: var(--accent);
+}
+.service-illustration rect.scene-accent,
+.service-illustration circle.scene-accent {
+  fill: var(--accent);
+}
+.service-agreement {
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  max-width: 70ch;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+@keyframes service-assemble {
+  from {
+    opacity: 0.25;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes service-connect {
+  from {
+    stroke-dashoffset: 160;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .service-row[data-in-view] .scene-piece {
+    animation: service-assemble 700ms 100ms ease-out both;
+  }
+  .service-row[data-in-view] .scene-result {
+    animation: service-assemble 700ms 350ms ease-out both;
+  }
+  .service-row[data-in-view] .scene-connection {
+    stroke-dasharray: 160;
+    animation: service-connect 1100ms ease-out both;
+  }
+}
+
+/* All stage copy stays in the document; selection changes the assembly only. */
+.workshop {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+.workshop-stages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.workshop-stages li {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  min-width: 0;
+  padding: 1.25rem 0 0.5rem;
+}
+.workshop-stages h3 {
+  margin: 0 0 0.75rem;
+}
+.workshop-stages button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.workshop-stages button:hover,
+.workshop-stages button[aria-pressed='true'] {
+  color: var(--text);
+}
+.workshop-stages li > p {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  margin-bottom: 0.5rem;
+}
+.workshop-stages li > .workshop-output {
+  margin: 1rem 0 0;
+  color: #d5dfce;
+  font-size: 0.8rem;
+}
+.workshop-product {
+  order: -1;
+  margin: 0;
+  min-width: 0;
+  padding: 0.25rem 0 0;
+}
+.workshop-product figcaption {
+  display: grid;
+  gap: 0.2rem 2rem;
+  padding-block: 1rem;
+}
+.workshop-product figcaption > span {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.workshop-product figcaption > p {
+  max-width: 58ch;
+  min-height: 4.5em;
+  color: var(--muted);
+  margin: 0.5rem 0;
+  font-size: 0.85rem;
+}
+.workshop-product figcaption strong {
+  color: var(--text);
+}
+.workshop-product figcaption small {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+/* The existing approved portrait, with a quieter editorial presentation. */
+.about-editorial {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.about-photograph {
+  margin: 0;
+  width: min(100%, 25rem);
+}
+.about-photograph img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 48%;
+  border-radius: 0.5rem;
+}
+.about-photograph figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+.about-copy {
+  min-width: 0;
+}
+.about-copy h2 {
+  margin-bottom: 1.5rem;
+}
+.about-copy > p {
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+.about-copy > .about-introduction {
+  color: var(--text);
+  font-size: 1.05rem;
+}
+.about-profile-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-right: 1.25rem;
+  color: var(--text);
+  text-underline-offset: 0.4rem;
+  text-decoration-color: var(--accent);
+  font-size: 0.85rem;
+}
+
+/* Soft edge lighting and a one-time line reveal frame the final conversation. */
+.contact-finale {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 1.5rem;
+  background: #101413;
+  border-top: 1px solid #2a3430;
+  border-bottom: 1px solid #2a3430;
+}
+.contact-aperture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.contact-aperture > span {
+  position: absolute;
+  inset: 0;
+}
+.contact-aperture > span:first-child {
+  background: radial-gradient(ellipse at 0% 60%, rgb(128 175 68 / 15%), transparent 65%);
+}
+.contact-aperture > span:last-child {
+  background: radial-gradient(ellipse at 100% 20%, rgb(66 116 98 / 18%), transparent 65%);
+}
+.contact-finale-inner {
+  padding-block: clamp(3rem, 5.5vw, 5rem);
+}
+.contact-availability {
+  margin-bottom: 1.5rem;
+  color: #c4f36b;
+  font-size: 0.8rem;
+}
+.contact-finale h2 {
+  max-width: 14ch;
+  font-size: clamp(2.8rem, 8vw, 6.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.contact-title-line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.contact-title-line > span {
+  display: block;
+}
+.contact-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.contact-conversation {
+  display: grid;
+  gap: 0.5rem 3rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+.contact-conversation > p {
+  max-width: 43ch;
+  margin: 0;
+  color: #b3beb2;
+  font-size: 1rem;
+}
+.contact-conversation .actions {
+  margin-top: 1.25rem;
+}
+.finale-contact-list {
+  display: grid;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 3rem 0 0;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid #3a4933;
+}
+.finale-contact-list li {
+  min-width: 0;
+}
+.finale-contact-list span {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: #b3beb2;
+  font-size: 0.75rem;
+}
+.finale-contact-list .contact-method-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.finale-contact-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  max-width: 100%;
+  color: #f2f3ed;
+  font-size: 0.85rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35rem;
+  overflow-wrap: anywhere;
+}
+.contact-signoff {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-top: 2.5rem;
+  color: #b3beb2;
+  font-size: 0.75rem;
+}
+.contact-signoff p {
+  margin: 0;
+}
+@keyframes finale-atmosphere {
+  from {
+    transform: scaleX(0.8);
+    opacity: 0.2;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes finale-title {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-finale[data-in-view] .contact-aperture > span {
+    animation: finale-atmosphere 1300ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .contact-finale[data-in-view] .contact-title-line > span {
+    animation: finale-title 850ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .contact-finale[data-in-view] .contact-title-line:nth-child(2) > span {
+    animation-delay: 120ms;
+  }
+}
+
+@media (min-width: 40rem) {
+  .service-row {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 2rem;
+    padding-block: 1.75rem;
+  }
+  .workshop-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+  .finale-contact-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .editorial-heading {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    margin-bottom: 2rem;
+  }
+  .service-row {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+  .workshop-stages {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  .workshop-stages li {
+    padding-block: 1.25rem 0.5rem;
+  }
+  .workshop-product {
+    order: 0;
+    padding-top: 0.25rem;
+  }
+  .workshop-product figcaption {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    align-items: baseline;
+  }
+  .workshop-product figcaption small {
+    grid-column: 1 / -1;
+  }
+  .workshop-product figcaption > span {
+    font-size: 1.5rem;
+  }
+  .workshop-product figcaption > p {
+    min-height: 0;
+    line-height: 1.9;
+    font-size: 0.95rem;
+  }
+  .about-editorial {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr);
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+  .about-photograph {
+    margin-top: 0.5rem;
+  }
+  .contact-conversation {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .contact-conversation .actions {
+    margin: 0;
+  }
+  .finale-contact-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 39.99rem) {
+  .service-scene {
+    width: min(100%, 21rem);
+  }
+  .service-row {
+    gap: 0.5rem;
+  }
+  .workshop-stages li {
+    padding-block: 1rem;
+  }
+  .workshop-stages li > p {
+    margin-bottom: 0.5rem;
+  }
+  .workshop-stages li > .workshop-output {
+    margin-top: 0.5rem;
+  }
+  .about-photograph {
+    width: min(80%, 19rem);
+  }
+  .contact-conversation .button {
+    width: 100%;
+  }
+}

@@ -2,9 +2,12 @@ import { useEffect } from 'react'
 import Hero from '../components/Hero.tsx'
 import SelectedWork from '../components/SelectedWork.tsx'
 import EngineeringLab from '../components/EngineeringLab.tsx'
-import {
-  about, contact, hero, links, services, site, workProcess,
-} from '../content.ts'
+import Services from '../components/Services.tsx'
+import DevelopmentWorkshop from '../components/DevelopmentWorkshop.tsx'
+import About from '../components/About.tsx'
+import Contact from '../components/Contact.tsx'
+import { site } from '../content.ts'
+import '../homeSections.css'
 
 export default function HomePage() {
   useEffect(() => {
@@ -15,87 +18,17 @@ export default function HomePage() {
     <>
       <Hero />
 
-      <section className="container" aria-label="Highlights">
-        <ul className="stats">
-          {hero.stats.map((stat, i) => (
-            <li key={stat.label} className="reveal" style={{ transitionDelay: `${i * 80}ms` }}>
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <SelectedWork />
 
-      <section id="services" className="section container">
-        <div className="reveal">
-          <p className="kicker">{services.label}</p>
-          <h2>{services.title}</h2>
-        </div>
-        <div className="grid">
-          {services.items.map((item, i) => (
-            <div key={item.name} className="panel panel-hover reveal" style={{ transitionDelay: `${i * 80}ms` }}>
-              <h3>{item.name}</h3>
-              <p className="muted">{item.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <Services />
+      <DevelopmentWorkshop />
+      <About />
 
-      <section id="process" className="section container">
-        <div className="reveal">
-          <p className="kicker">{workProcess.label}</p>
-          <h2>{workProcess.title}</h2>
-        </div>
-        <ol className="steps">
-          {workProcess.steps.map((step, i) => (
-            <li key={step.name} className="reveal" style={{ transitionDelay: `${i * 100}ms` }}>
-              <span className="step-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{step.name}</h3>
-              <p className="muted">{step.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section id="about" className="section container about">
-        <div className="prose reveal">
-          <p className="kicker">{about.label}</p>
-          <h2>{about.title}</h2>
-          {about.paragraphs.map((text) => <p key={text}>{text}</p>)}
-        </div>
+      <div className="section container lab-section">
         <EngineeringLab />
-      </section>
+      </div>
 
-      <section id="contact" className="section container">
-        <div className="contact-panel reveal">
-          <p className="kicker">{contact.label}</p>
-          <h2>{contact.title}</h2>
-          <p>{contact.intro}</p>
-          <p>{contact.timezoneText}</p>
-          <div className="actions">
-            <a href={links.whatsapp} className="button button-light" target="_blank" rel="noreferrer">{contact.whatsappLabel}</a>
-            {links.calendly && (
-              <a href={links.calendly} className="button button-outline-light" target="_blank" rel="noreferrer">{contact.callLabel}</a>
-            )}
-            <a href={`mailto:${links.email}`} className="button button-outline-light">{contact.emailLabel}</a>
-          </div>
-          <ul className="contact-list">
-            {contact.items.map((item) => {
-              const external = !item.href.startsWith('mailto:')
-              return (
-                <li key={item.label}>
-                  <span className="contact-label">{item.label}</span>
-                  <a href={item.href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}>
-                    {item.value}
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-      </section>
+      <Contact />
     </>
   )
 }

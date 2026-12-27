@@ -1,9 +1,14 @@
 export const projectSlugs = ['storehatch', 'techagrobridge', 'prime-haven'] as const
-export type ProjectSlug = typeof projectSlugs[number]
+export type ProjectSlug = (typeof projectSlugs)[number]
 
 type ViewportRect = { left: number; right: number; top: number; bottom: number }
 
-export function visibleProjectArea(rect: ViewportRect, width: number, height: number, top = 0): number {
+export function visibleProjectArea(
+  rect: ViewportRect,
+  width: number,
+  height: number,
+  top = 0,
+): number {
   const visibleWidth = Math.max(0, Math.min(rect.right, width) - Math.max(rect.left, 0))
   const visibleHeight = Math.max(0, Math.min(rect.bottom, height) - Math.max(rect.top, top))
   return visibleWidth * visibleHeight
