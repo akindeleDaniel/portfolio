@@ -1,62 +1,74 @@
-﻿{
-    "provider":  "Simple Icons 16.0.0 and official Resend brand kit",
-    "version":  "16.0.0",
-    "icons":  [
-                  {
-                      "slug":  "react",
-                      "source":  "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/react.svg"
-                  },
-                  {
-                      "slug":  "typescript",
-                      "source":  "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/typescript.svg"
-                  },
-                  {
-                      "slug":  "vite",
-                      "source":  "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/vite.svg"
-                  },
-                  {
-                      "slug":  "nodedotjs",
-                      "source":  "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/nodedotjs.svg"
-                  },
-                  {
-                      "slug":  "express",
-                      "source":  "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/express.svg"
-                  },
-                  {
-                      "slug":  "prisma",
-                      "source":  "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/prisma.svg"
-                  },
-                  {
-                      "slug":  "postgresql",
-                      "source":  "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/postgresql.svg"
-                  },
-                  {
-                      "slug":  "cloudflare",
-                      "source":  "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/cloudflare.svg"
-                  },
-                  {
-                      "slug":  "render",
-                      "source":  "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/render.svg"
-                  },
-                  {
-                      "slug":  "nextdotjs",
-                      "source":  "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/nextdotjs.svg"
-                  },
-                  {
-                      "slug":  "tailwindcss",
-                      "source":  "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/tailwindcss.svg"
-                  },
-                  {
-                      "slug":  "zod",
-                      "source":  "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/zod.svg"
-                  },
-                  {
-                      "slug":  "cloudinary",
-                      "source":  "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/cloudinary.svg"
-                  },
-                  {
-                      "slug":  "resend",
-                      "source":  "https://cdn.resend.com/brand/resend-icon-black.svg"
-                  }
-              ]
+{
+  "provider": "Simple Icons 16.0.0 and official Resend brand kit",
+  "version": "16.0.0",
+  "icons": [
+    {
+      "slug": "react",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/react.svg"
+    },
+    {
+      "slug": "typescript",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/typescript.svg"
+    },
+    {
+      "slug": "vite",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/vite.svg"
+    },
+    {
+      "slug": "nodedotjs",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/nodedotjs.svg"
+    },
+    {
+      "slug": "express",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/express.svg"
+    },
+    {
+      "slug": "prisma",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/prisma.svg"
+    },
+    {
+      "slug": "postgresql",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/postgresql.svg"
+    },
+    {
+      "slug": "cloudflare",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/cloudflare.svg"
+    },
+    {
+      "slug": "render",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/render.svg"
+    },
+    {
+      "slug": "nextdotjs",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/nextdotjs.svg"
+    },
+    {
+      "slug": "tailwindcss",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/tailwindcss.svg"
+    },
+    {
+      "slug": "zod",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/zod.svg"
+    },
+    {
+      "slug": "cloudinary",
+      "source": "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons/cloudinary.svg"
+    },
+    {
+      "slug": "resend",
+      "source": "https://cdn.resend.com/brand/resend-icon-black.svg"
+    },
+    {
+      "slug": "expo",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/16.0.0/icons/expo.svg"
+    },
+    {
+      "slug": "jest",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/16.0.0/icons/jest.svg"
+    },
+    {
+      "slug": "testinglibrary",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/16.0.0/icons/testinglibrary.svg"
+    }
+  ]
 }

@@ -38,6 +38,6 @@ test('the laboratory retains the original skill areas without fabricated metrics
   assert(engineeringCategories.find((category) => category.name === 'Frontend').context.includes('Responsive'))
   assert(engineeringCategories.find((category) => category.name === 'Backend & data').context.includes('REST'))
   assert.deepEqual(engineeringTools.find((tool) => tool.name === 'Next.js').projects, ['prime-haven'])
-  assert.deepEqual(engineeringTools.find((tool) => tool.name === 'React').projects, ['storehatch', 'prime-haven'])
+  assert.deepEqual(engineeringTools.find((tool) => tool.name === 'React').projects, ['storehatch', 'prime-haven', 'techagrobridge'])
   assert.doesNotMatch(JSON.stringify(engineeringCategories), /\d+%|proficiency|expert level/i)
 })

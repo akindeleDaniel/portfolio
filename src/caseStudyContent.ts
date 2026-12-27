@@ -11,6 +11,29 @@ export const caseStudyDetails: Record<ProjectSlug, {
   technologies: TechnologyName[]
   architecture: ProjectArchitecture
 }> = {
+  techagrobridge: {
+    purpose: 'Connect field records to the collection decisions and traceability behind an agricultural programme.',
+    role: 'Developer · requirements analysis, product planning, UX and mobile prototype implementation',
+    technologies: ['React Native', 'React', 'TypeScript', 'Expo', 'Expo Router', 'Tailwind CSS', 'Zod', 'Jest', 'React Native Testing Library'],
+    architecture: {
+      nodes: [
+        { id: 'mobile', name: 'Role workspaces', technology: 'React Native · Expo', responsibility: 'Field officers, supervisors, collection receivers and programme managers explore connected workflows using fictional records on one device.' },
+        { id: 'routes', name: 'Navigation', technology: 'Expo Router', responsibility: 'File-based routes separate role workspaces. Selecting an account restores a local demonstration session; it is not real authentication.' },
+        { id: 'state', name: 'Application state', technology: 'Zustand', responsibility: 'Session, agriculture and connectivity stores coordinate local state. Agriculture commands check the active account, apply domain rules and persist changes.' },
+        { id: 'rules', name: 'Domain rules', technology: 'TypeScript', responsibility: 'Pure functions govern registry relationships, review versions, receipts, whole-receipt allocations, reconciliation and closure. These are local role checks, not server-enforced authorization.' },
+        { id: 'storage', name: 'Local snapshots', technology: 'Zod · AsyncStorage', responsibility: 'Versioned snapshots persist on the device. Zod and relationship checks validate restored data. There is no production database or backend.' },
+        { id: 'sync', name: 'Simulated sync', technology: 'TypeScript', responsibility: 'A dependency-ordered queue changes local sharing status, with connectivity overrides, failure simulation and retry. It has no network transport and sends no agricultural records to a server.' },
+      ],
+      edges: [
+        { from: 'mobile', to: 'routes', label: 'Open a role workspace' },
+        { from: 'routes', to: 'state', label: 'Read local session and records' },
+        { from: 'state', to: 'rules', label: 'Validate and apply commands' },
+        { from: 'state', to: 'storage', label: 'Save and restore snapshots' },
+        { from: 'state', to: 'sync', label: 'Process eligible queued records locally' },
+        { from: 'sync', to: 'storage', label: 'Persist local sharing status' },
+      ],
+    },
+  },
   storehatch: {
     purpose: 'Give sellers a shop of their own, with a marketplace around them.',
     role: 'Creator · full-stack development and product operations',

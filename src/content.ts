@@ -95,7 +95,7 @@ export type Image = {
 export const projectsSection = {
   label: 'Work',
   title: 'Selected work',
-  intro: 'Live products and demos I have built.',
+  intro: 'Live products, client prototypes and concepts I have built.',
 }
 
 export const projects: Project[] = [
@@ -120,6 +120,21 @@ export const projects: Project[] = [
       alt: 'StoreHatch marketplace shown on a laptop, tablet and phone',
       width: 1440,
       height: 900,
+    },
+  },
+  {
+    slug: 'techagrobridge',
+    name: 'TechAgroBridge',
+    label: 'Client project · Interactive mobile prototype',
+    summary: 'A mobile agricultural prototype connecting farmer records, field reviews, collection and batch traceability.',
+    tags: ['React Native', 'Expo', 'Expo Router', 'TypeScript', 'Zustand'],
+    href: '/?project=techagrobridge#projects',
+    image: {
+      src: '/images/techagrobridge-showcase-1440.webp',
+      srcSet: '/images/techagrobridge-showcase-768.webp 768w, /images/techagrobridge-showcase-1440.webp 1440w',
+      alt: 'TechAgroBridge agricultural mobile prototype presented across phone mockups',
+      width: 1440,
+      height: 1080,
     },
   },
   {

@@ -3,6 +3,16 @@ import type { ProjectSlug } from '../projectExperience.ts'
 // Source: approved checkout content and src/snippets/settlement.ts.txt;
 // Prime Haven backend/src/properties/service.ts submission and status transitions.
 const workflows = {
+  techagrobridge: {
+    title: 'From field record to traceable batch',
+    steps: [
+      ['Field Officer', 'Register a farmer and link a farm, unit and cycle. Submit visits and outputs for local sharing.'],
+      ['Supervisor', 'Review shared submissions, query corrections and resolve possible duplicates.'],
+      ['Collection Receiver', 'Record receipts, allocate compatible whole receipts and reconcile physical quantities.'],
+      ['Programme Manager', 'Check the reconciled batch, close with a source snapshot and inspect its trace.'],
+    ],
+    note: 'Trace direction: batch → allocation → receipt → output version → cycle → production unit → farm → farmer. This is a local prototype workflow; simulated sync does not transfer records between devices.',
+  },
   storehatch: {
     title: 'From cart to paid order',
     steps: [

@@ -21,8 +21,8 @@ export const engineeringCategories: Category[] = [
       {
         name: 'React', logo: 'React',
         purpose: 'Build interfaces from reusable components and state.',
-        usage: 'I use React for StoreHatch’s storefront and seller tools, and within Next.js for Prime Haven. Vite suits the standalone application; Next.js adds website routing and server capabilities when the project calls for them.',
-        projects: ['storehatch', 'prime-haven'],
+        usage: 'I use React for StoreHatch’s storefront and seller tools, within Next.js for Prime Haven, and through React Native for TechAgroBridge’s mobile prototype. The requirements determine the application setup.',
+        projects: ['storehatch', 'prime-haven', 'techagrobridge'],
         related: [{ name: 'Next.js', reason: 'Builds on React for the public website and staff portals.' }, { name: 'Vite', reason: 'Builds the standalone StoreHatch frontend.' }, { name: 'TypeScript', reason: 'Types component props and application data.' }],
       },
       {
@@ -35,8 +35,8 @@ export const engineeringCategories: Category[] = [
       {
         name: 'TypeScript', logo: 'TypeScript',
         purpose: 'Make data contracts and code intent explicit through types.',
-        usage: 'I use TypeScript across both projects to describe interface data and backend contracts. Runtime validation remains a separate responsibility at API boundaries.',
-        projects: ['storehatch', 'prime-haven'],
+        usage: 'I use TypeScript across all three projects for interface data, backend contracts and local domain rules. Runtime validation remains a separate responsibility at API and persistence boundaries.',
+        projects: ['storehatch', 'prime-haven', 'techagrobridge'],
         related: [{ name: 'React', reason: 'Types UI props and state.' }, { name: 'Zod', reason: 'Validates incoming values at runtime in Prime Haven.' }],
       },
       {
@@ -49,9 +49,50 @@ export const engineeringCategories: Category[] = [
       {
         name: 'Tailwind CSS', logo: 'Tailwind CSS',
         purpose: 'Compose interface styling with utility classes.',
-        usage: 'Prime Haven includes Tailwind CSS in its Next.js frontend. I build responsive layouts that adapt public pages and staff interfaces to the available screen space.',
-        projects: ['prime-haven'],
+        usage: 'Prime Haven uses Tailwind CSS in its Next.js frontend. TechAgroBridge uses NativeWind with Tailwind CSS for its React Native interface, drawing on centralized brand and design tokens.',
+        projects: ['prime-haven', 'techagrobridge'],
         related: [{ name: 'Next.js', reason: 'The frontend where these styles are used.' }],
+      },
+    ],
+  },
+  {
+    name: 'Mobile development',
+    context: 'Connected mobile workflows in a local, frontend-only client prototype.',
+    tools: [
+      {
+        name: 'React Native', logo: 'React Native',
+        purpose: 'Build mobile interfaces with React components and native primitives.',
+        usage: 'TechAgroBridge uses React Native for role-specific workspaces, farmer enrolment, collection and interactive batch traceability. It is a client prototype, not a production agricultural service.',
+        projects: ['techagrobridge'],
+        related: [{ name: 'Expo', reason: 'Provides the mobile application environment.' }, { name: 'TypeScript', reason: 'Describes records and domain rules.' }],
+      },
+      {
+        name: 'Expo', logo: 'Expo',
+        purpose: 'Provide the mobile runtime and application tooling.',
+        usage: 'TechAgroBridge is built with Expo and React Native. Expo Network supplies connectivity signals; those signals gate local simulated sync, not a remote data service.',
+        projects: ['techagrobridge'],
+        related: [{ name: 'React Native', reason: 'Renders the mobile interface.' }, { name: 'Expo Router', reason: 'Organizes file-based role navigation.' }],
+      },
+      {
+        name: 'Expo Router', logo: 'Expo Router',
+        purpose: 'Organize application screens with file-based routes.',
+        usage: 'Role route groups keep TechAgroBridge navigation thin and delegate work to feature screens. Local account selection demonstrates access boundaries without real authentication.',
+        projects: ['techagrobridge'],
+        related: [{ name: 'Expo', reason: 'Runs the routed application.' }, { name: 'Zustand', reason: 'Supplies the selected local account and shared records.' }],
+      },
+      {
+        name: 'Zustand',
+        purpose: 'Coordinate shared state and local application commands.',
+        usage: 'TechAgroBridge separates session, agricultural records and connectivity into Zustand stores. Commands apply domain rules and persist local snapshots; simulated sync never uploads agricultural data.',
+        projects: ['techagrobridge'],
+        related: [{ name: 'AsyncStorage', reason: 'Persists session and programme snapshots on the device.' }, { name: 'TypeScript', reason: 'Types state and commands.' }],
+      },
+      {
+        name: 'AsyncStorage',
+        purpose: 'Retain prototype records between application sessions.',
+        usage: 'TechAgroBridge saves versioned snapshots locally, validates them during restoration and handles storage errors. Device storage is not a production database, encrypted vault or remote backup.',
+        projects: ['techagrobridge'],
+        related: [{ name: 'Zustand', reason: 'Coordinates hydration and persisted commands.' }, { name: 'Zod', reason: 'Validates restored snapshot structures.' }],
       },
     ],
   },
@@ -90,8 +131,8 @@ export const engineeringCategories: Category[] = [
       {
         name: 'Zod', logo: 'Zod',
         purpose: 'Validate untrusted input against explicit schemas.',
-        usage: 'Prime Haven uses Zod at the Express API boundary, including validation for listing drafts and status changes.',
-        projects: ['prime-haven'],
+        usage: 'Prime Haven uses Zod at the Express API boundary. TechAgroBridge uses Zod to validate restored local snapshots, alongside checks for record relationships.',
+        projects: ['prime-haven', 'techagrobridge'],
         related: [{ name: 'Express', reason: 'Validates requests before applying business rules.' }, { name: 'TypeScript', reason: 'Complements compile-time types with runtime checks.' }],
       },
     ],
@@ -166,8 +207,22 @@ export const engineeringCategories: Category[] = [
   },
   {
     name: 'Testing',
-    context: 'Check the rules where real data and concurrent updates matter.',
+    context: 'Check database rules, mobile interactions, local persistence and state transitions.',
     tools: [
+      {
+        name: 'Jest', logo: 'Jest',
+        purpose: 'Run automated domain and application tests.',
+        usage: 'TechAgroBridge includes Jest tests for registry rules, review corrections, receipts, batch closure, persistence and simulated sync failure and retry. Test sources were inspected; no current passing count is claimed.',
+        projects: ['techagrobridge'],
+        related: [{ name: 'React Native Testing Library', reason: 'Exercises workspace interactions within the Jest suite.' }, { name: 'Zustand', reason: 'Store tests check persistence and queued state changes.' }],
+      },
+      {
+        name: 'React Native Testing Library', logo: 'React Native Testing Library',
+        purpose: 'Exercise mobile components through user-facing interactions.',
+        usage: 'TechAgroBridge tests render workspaces and exercise collection, reconciliation, manager closure, trace inspection and dashboard navigation. These are component tests, not proof of production device compatibility.',
+        projects: ['techagrobridge'],
+        related: [{ name: 'Jest', reason: 'Runs these component tests.' }, { name: 'React Native', reason: 'Provides the rendered interface components.' }],
+      },
       {
         name: 'Database testing', logo: 'PostgreSQL',
         purpose: 'Check database-dependent behavior against real PostgreSQL.',

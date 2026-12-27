@@ -7,6 +7,7 @@ import ProjectBrand from './ProjectBrand.tsx'
 
 const StoreHatchCaseStudy = lazy(() => import('../pages/StoreHatchPage.tsx'))
 const PrimeHavenCaseStudy = lazy(() => import('./PrimeHavenCaseStudy.tsx'))
+const TechAgroBridgeCaseStudy = lazy(() => import('./TechAgroBridgeCaseStudy.tsx'))
 
 type Props = {
   project: Project | null
@@ -82,7 +83,7 @@ export default function CaseStudyDialog({ project, onRequestClose }: Props) {
       }
       element.scrollTop = 0
       heading.current?.focus({ preventScroll: true })
-      if (!reduced.matches && element.animate) {
+      if (!reduced.matches && typeof element.animate === 'function') {
         animation = animateCaseStudy(element, body, true, previousFrame)
         void animation.finished.then(() => { if (!cancelled) animation?.cancel() }, () => {})
       }
@@ -106,7 +107,7 @@ export default function CaseStudyDialog({ project, onRequestClose }: Props) {
         }
         returnPoint.current = null
       }
-      if (!reduced.matches && element.animate) {
+      if (!reduced.matches && typeof element.animate === 'function') {
         animation = animateCaseStudy(element, body, false, previousFrame)
         void animation.finished.then(finish, () => {})
       } else finish()
@@ -166,6 +167,8 @@ export default function CaseStudyDialog({ project, onRequestClose }: Props) {
           <Suspense fallback={<p className="case-study-body" role="status">{caseStudyUi.loadingLabel}</p>}>
             {displayed.slug === 'storehatch'
               ? <StoreHatchCaseStudy project={displayed} />
+              : displayed.slug === 'techagrobridge'
+              ? <TechAgroBridgeCaseStudy project={displayed} />
               : <PrimeHavenCaseStudy project={displayed} />}
           </Suspense>
           <footer className="case-study-footer"><button type="button" className="button button-ghost" onClick={onRequestClose} disabled={!project}>Back to selected work</button></footer>

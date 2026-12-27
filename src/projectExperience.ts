@@ -1,4 +1,4 @@
-export const projectSlugs = ['storehatch', 'prime-haven'] as const
+export const projectSlugs = ['storehatch', 'techagrobridge', 'prime-haven'] as const
 export type ProjectSlug = typeof projectSlugs[number]
 
 type ViewportRect = { left: number; right: number; top: number; bottom: number }

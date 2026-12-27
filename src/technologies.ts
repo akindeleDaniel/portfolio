@@ -3,6 +3,11 @@
 // Resend uses its official black symbol on a white disc.
 export const technologyLogos = {
   React: { file: 'react.svg', invert: false },
+  'React Native': { file: 'react.svg', invert: false },
+  Expo: { file: 'expo.svg', invert: true },
+  'Expo Router': { file: 'expo.svg', invert: true },
+  Jest: { file: 'jest.svg', invert: true },
+  'React Native Testing Library': { file: 'testinglibrary.svg', invert: true },
   TypeScript: { file: 'typescript.svg', invert: false },
   Vite: { file: 'vite.svg', invert: false },
   'Node.js': { file: 'nodedotjs.svg', invert: false },

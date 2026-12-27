@@ -33,6 +33,7 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 .project-copy h3 { display: flex; align-items: center; gap: 0.65rem; }
 .project-brand { display: inline-flex; align-items: center; gap: 0.65rem; vertical-align: middle; flex-shrink: 0; color: #f2f1ed; }
 .project-brand img { display: block; width: 2rem; height: 2rem; object-fit: contain; }
+.project-brand-techagrobridge img[src='/brands/techagrobridge.svg'] { width: clamp(10rem, 22vw, 15rem); height: auto; }
 .project-brand svg { display: block; width: 1.85rem; height: 2rem; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; }
 .project-brand-storehatch .project-brand-wordmark { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
 .project-brand-prime-haven .project-brand-wordmark { display: flex; flex-direction: column; font-size: 0.7rem; letter-spacing: 0.16em; font-weight: 700; line-height: 1.65; }
@@ -199,6 +200,15 @@ img, video { max-width: 100%; display: block; }
   --accent-soft: #382029;
   --accent-text: #0c0e12;
 }
+:root[data-project='techagrobridge'],
+.project[data-project='techagrobridge'],
+.case-study-dialog[data-project='techagrobridge'] {
+  --project-brand: #033c43;
+  --project-on-brand: #f5f8f4;
+  --accent: #b0d62b;
+  --accent-soft: #142c30;
+  --accent-text: #033c43;
+}
 /* Keep the Obsidian base steady; crossfade fixed gradient layers instead. */
 .case-study-dialog[data-project] {
   --bg: color-mix(in srgb, var(--project-brand) 32%, #0c0e12);
@@ -207,16 +217,20 @@ img, video { max-width: 100%; display: block; }
 }
 body { background: var(--bg); isolation: isolate; }
 .project-atmosphere { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-.project-atmosphere::before, .project-atmosphere::after {
+.project-atmosphere::before, .project-atmosphere::after, .project-atmosphere-techagrobridge {
   content: ''; position: absolute; inset: 0; opacity: 0;
   transition: opacity 450ms ease;
 }
 .project-atmosphere::before {
-  background: radial-gradient(ellipse at 20% 45%, rgb(23 75 58 / 38%), transparent 75%);
+  background: radial-gradient(ellipse at 15% 45%, rgb(23 75 58 / 38%), transparent 75%);
 }
 .project-atmosphere::after {
-  background: radial-gradient(ellipse at 80% 45%, rgb(113 0 20 / 32%), transparent 75%);
+  background: radial-gradient(ellipse at var(--prime-glow-x, 85%) 45%, rgb(113 0 20 / 32%), transparent 75%);
 }
+.project-atmosphere-techagrobridge {
+  background: radial-gradient(ellipse at 50% 45%, rgb(3 60 67 / 48%), transparent 75%);
+}
+:root[data-project='techagrobridge'] .project-atmosphere-techagrobridge { opacity: 1; }
 :root[data-project='storehatch'] .project-atmosphere::before,
 :root[data-project='prime-haven'] .project-atmosphere::after { opacity: 1; }
 .header .brand span { transition: color 450ms ease; }
@@ -416,6 +430,15 @@ main { overflow-x: clip; }
   .contact-list { grid-template-columns: repeat(2, 1fr); }
 }
 
+@media (min-width: 56rem) and (max-width: 77.99rem) {
+  .project-atmosphere { --prime-glow-x: 15%; }
+  .project-atmosphere-techagrobridge { background: radial-gradient(ellipse at 85% 45%, rgb(3 60 67 / 48%), transparent 75%); }
+}
+
+@media (max-width: 55.99rem) {
+  .project-atmosphere { --prime-glow-x: 50%; }
+}
+
 @media (max-width: 39.99rem) {
   .header-inner { gap: 0.75rem; }
   .brand { font-size: 1.65rem; }
@@ -454,6 +477,10 @@ main { overflow-x: clip; }
   .contact-list { grid-template-columns: repeat(4, 1fr); }
   .diagram { grid-template-columns: 2fr 1fr; align-items: start; }
   .screenshots { grid-template-columns: 2fr 1fr; }
+}
+
+@media (min-width: 78rem) {
+  .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 }
 
 @media (max-width: 39.99rem) {

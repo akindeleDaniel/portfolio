@@ -52,6 +52,7 @@ dialog.case-study-dialog[data-project] {
 .case-study-intro h2 { margin: 0 0 1.25rem; }
 .case-study-intro .project-brand { gap: 0.8rem; }
 .case-study-intro .project-brand img { width: 2.75rem; height: 2.75rem; }
+.case-study-intro .project-brand-techagrobridge img { width: clamp(12rem, 25vw, 17rem); height: auto; }
 .case-study-intro .project-brand svg { width: 2.5rem; height: 2.75rem; }
 .case-study-intro .project-brand-storehatch .project-brand-wordmark { font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
 .case-study-intro .project-brand-prime-haven .project-brand-wordmark { font-size: clamp(0.95rem, 1.8vw, 1.4rem); }

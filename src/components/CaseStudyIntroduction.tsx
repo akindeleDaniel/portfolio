@@ -13,10 +13,10 @@ export default function CaseStudyIntroduction({ project }: { project: Project })
         <div><dt>My role</dt><dd>{details.role}</dd></div>
         <div><dt>Project status</dt><dd>{project.label}</dd></div>
       </dl>
-      <div className="actions">
-        <a href={project.liveUrl} className="button" target="_blank" rel="noreferrer">{caseStudyUi.liveLabel}</a>
+      {(project.liveUrl || project.codeUrl) && <div className="actions">
+        {project.liveUrl && <a href={project.liveUrl} className="button" target="_blank" rel="noreferrer">{caseStudyUi.liveLabel}</a>}
         {project.codeUrl && <a href={project.codeUrl} className="button button-ghost" target="_blank" rel="noreferrer">View source on GitHub</a>}
-      </div>
+      </div>}
       </div>
       {project.image && (
         <figure className="case-study-showcase">

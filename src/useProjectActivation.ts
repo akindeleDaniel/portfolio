@@ -1,7 +1,7 @@
 import { useEffect, useState, type RefObject } from 'react'
 import { activeProjectTheme, dominantProject, visibleProjectArea, type ProjectSlug } from './projectExperience.ts'
 
-// Two card measurements and one hit test, batched once per frame when needed.
+// Card measurements and one hit test, batched once per frame when needed.
 // Hit-testing again on scroll handles a stationary cursor as the page moves.
 export function watchProjectActivation(section: HTMLElement, onChange: (slug: ProjectSlug | null) => void) {
   const cards = Array.from(section.querySelectorAll<HTMLElement>('.project'))

@@ -1,6 +1,9 @@
 import type { ProjectSlug } from '../projectExperience.ts'
 
 export default function ProjectBrand({ slug, iconOnly = false }: { slug: ProjectSlug; iconOnly?: boolean }) {
+  if (slug === 'techagrobridge') {
+    return <span className="project-brand project-brand-techagrobridge" aria-hidden="true"><img src={iconOnly ? '/brands/techagrobridge-symbol.svg' : '/brands/techagrobridge.svg'} width={iconOnly ? 32 : 240} height={iconOnly ? 27 : 50} alt="" /></span>
+  }
   return (
     <span className={`project-brand project-brand-${slug}`} aria-hidden="true">
       {slug === 'storehatch'
