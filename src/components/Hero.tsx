@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { hero, links, site } from '../content.ts'
+import { observeHeroGlitches } from '../heroEntrance.ts'
 
 export default function Hero() {
   const [photoOpen, setPhotoOpen] = useState(false)
   const photoDialog = useRef<HTMLDialogElement>(null)
+  const heroElement = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (heroElement.current) return observeHeroGlitches(heroElement.current)
+  }, [])
 
   useEffect(() => {
     if (!photoOpen) return
@@ -19,7 +25,7 @@ export default function Hero() {
   }, [photoOpen])
 
   return (
-    <section className="container hero-home" aria-labelledby="hero-title">
+    <section ref={heroElement} className="container hero-home" aria-labelledby="hero-title">
       <div className="hero-text">
         <p className="hero-identity">
           {site.name}
@@ -28,7 +34,10 @@ export default function Hero() {
         </p>
         <h1 id="hero-title">
           {hero.title}
-          <span className="hero-glitch" aria-hidden="true">
+          <span className="hero-glitch hero-glitch--upper" aria-hidden="true">
+            {hero.title}
+          </span>
+          <span className="hero-glitch hero-glitch--lower" aria-hidden="true">
             {hero.title}
           </span>
         </h1>

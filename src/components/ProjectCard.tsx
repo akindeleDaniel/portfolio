@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { caseStudyUi, type Project } from '../content.ts'
 import { projectHref } from '../projectExperience.ts'
 import ProjectBrand from './ProjectBrand.tsx'
+import ExpoBuildLink from './ExpoBuildLink.tsx'
 
 type Props = {
   project: Project
@@ -46,6 +47,7 @@ export default function ProjectCard({ project, active }: Props) {
         {project.label && <p className="project-status">{project.label}</p>}
         <p>{project.summary}</p>
         <div className="project-actions">
+          {project.expoBuild && <ExpoBuildLink build={project.expoBuild} />}
           {project.liveUrl && (
             <a href={project.liveUrl} className="button" target="_blank" rel="noreferrer">
               {caseStudyUi.liveLabel}

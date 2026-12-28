@@ -1,5 +1,6 @@
 // All text on the site lives here. Edit this file, not the components.
 import type { ProjectSlug } from './projectExperience.ts'
+import type { ConsoleData } from './developerConsole.ts'
 // Code snippets live as plain text files so backticks in the code need no escaping.
 import splitPaymentCode from './snippets/split-payment.ts.txt?raw'
 import settlementCode from './snippets/settlement.ts.txt?raw'
@@ -73,6 +74,7 @@ export type Project = {
   tags: string[]
   href: string // internal route or external URL
   liveUrl?: string
+  expoBuild?: { label: string; url: string }
   codeUrl?: string
   image?: Image
 }
@@ -125,6 +127,10 @@ export const projects: Project[] = [
       'A mobile agricultural prototype connecting farmer records, field reviews, collection and batch traceability.',
     tags: ['React Native', 'Expo', 'Expo Router', 'TypeScript', 'Zustand'],
     href: '/?project=techagrobridge#projects',
+    expoBuild: {
+      label: 'View Expo build',
+      url: 'https://expo.dev/accounts/akindeledaniel/projects/techagrobridge/builds/f04d8e79-6ac5-40fb-b40b-8a06188f816f',
+    },
     image: {
       src: '/images/techagrobridge-showcase-1440.webp',
       srcSet:
@@ -381,6 +387,46 @@ export const contact = {
 export const footer = {
   text: `© ${new Date().getFullYear()} ${site.name}`,
 }
+
+export const developerConsole = {
+  title: 'Developer console',
+  openLabel: 'Open developer console',
+  closeLabel: 'Close developer console',
+  inputLabel: 'Console command',
+  outputLabel: 'Console output',
+  runLabel: 'Run',
+  prompt: 'daniel@portfolio',
+  instructions: 'Enter to run · ↑ / ↓ for history · Escape to close',
+  initialization: [
+    'Developer console ready.',
+    'A small corner of the portfolio. Type help to explore.',
+  ],
+  commands: {
+    help: 'List available commands',
+    whoami: 'Meet Daniel',
+    projects: 'Explore the three showcased projects',
+    stack: 'See the technologies used in my work',
+    contact: 'Find a way to get in touch',
+    hello: 'Say hello',
+    clear: 'Clear the output',
+    exit: 'Close the console',
+  },
+  profile: [about.introduction, site.availability],
+  projects: projects.map(({ name, label, summary }) => ({ name, label, summary })),
+  stack: [
+    ...skillsSection.groups,
+    {
+      name: 'Also used in showcased projects',
+      items: [...new Set(projects.flatMap((project) => project.tags))].filter(
+        (name) => !skillsSection.groups.some((group) => group.items.includes(name)),
+      ),
+    },
+  ],
+  contacts: contact.items,
+  greeting: 'Hello! You found the quiet corner. Pull up a prompt and make yourself at home.',
+  unknown: 'Command not found.',
+  cleared: 'Console output cleared.',
+} satisfies ConsoleData & Record<string, unknown>
 
 export type Snippet = { title: string; note: string; language: string; code: string }
 

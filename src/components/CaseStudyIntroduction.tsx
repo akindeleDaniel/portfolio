@@ -1,6 +1,7 @@
 import { caseStudyDetails } from '../caseStudyContent.ts'
 import ProjectBrand from './ProjectBrand.tsx'
 import { caseStudyUi, type Project } from '../content.ts'
+import ExpoBuildLink from './ExpoBuildLink.tsx'
 
 export default function CaseStudyIntroduction({ project }: { project: Project }) {
   const details = caseStudyDetails[project.slug]
@@ -22,8 +23,9 @@ export default function CaseStudyIntroduction({ project }: { project: Project })
             <dd>{project.label}</dd>
           </div>
         </dl>
-        {(project.liveUrl || project.codeUrl) && (
+        {(project.liveUrl || project.codeUrl || project.expoBuild) && (
           <div className="actions">
+            {project.expoBuild && <ExpoBuildLink build={project.expoBuild} />}
             {project.liveUrl && (
               <a href={project.liveUrl} className="button" target="_blank" rel="noreferrer">
                 {caseStudyUi.liveLabel}
