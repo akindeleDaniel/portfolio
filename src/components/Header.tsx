@@ -53,8 +53,7 @@ export default function Header() {
           aria-label={`${site.name}, home`}
           onClick={() => setOpen(false)}
         >
-          {site.shortName}
-          <span aria-hidden="true">.</span>
+          <img src="/brands/dao-primary.svg" width={836} height={405} alt="" />
         </Link>
         <button
           ref={menuButton}

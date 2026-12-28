@@ -267,7 +267,7 @@
   isolation: isolate;
   overflow: hidden;
   margin-top: 1.5rem;
-  background: #101413;
+  background: rgb(16 20 19 / 82%);
   border-top: 1px solid #2a3430;
   border-bottom: 1px solid #2a3430;
 }

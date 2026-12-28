@@ -183,8 +183,10 @@ video {
   text-decoration: none;
   line-height: 1;
 }
-.brand span {
-  color: var(--accent);
+.brand img {
+  width: 5.5rem;
+  height: auto;
+  aspect-ratio: 836 / 405;
 }
 .header .header-contact {
   display: none;
@@ -587,12 +589,15 @@ video {
   right: 0.75rem;
   width: 2.75rem;
   height: 2.75rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
   border: 1px solid var(--titanium);
   border-radius: 50%;
   background: var(--bg);
   color: var(--text);
   font: inherit;
-  font-size: 1.75rem;
+  line-height: 1;
   cursor: pointer;
 }
 
@@ -668,6 +673,16 @@ body {
   background: var(--bg);
   isolation: isolate;
 }
+/* Decorative brand layer: stationary, bounded to the viewport, below all UI. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: url('/brands/dao-white.svg') center / 75vw auto no-repeat;
+  opacity: 0.04;
+  pointer-events: none;
+}
 .project-atmosphere {
   position: fixed;
   inset: 0;
@@ -702,9 +717,6 @@ body {
 :root[data-project='storehatch'] .project-atmosphere::before,
 :root[data-project='prime-haven'] .project-atmosphere::after {
   opacity: 1;
-}
-.header .brand span {
-  transition: color 450ms ease;
 }
 .sr-only {
   position: absolute;
@@ -1415,6 +1427,10 @@ main {
 }
 
 @media (max-width: 39.99rem) {
+  body::before {
+    background-size: 70vw auto;
+    opacity: 0.02;
+  }
   .header-inner {
     gap: 0.75rem;
   }
