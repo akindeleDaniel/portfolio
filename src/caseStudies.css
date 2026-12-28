@@ -194,9 +194,6 @@ dialog.case-study-dialog[data-project] {
 .case-study-dialog .button {
   font-size: 0.875rem;
 }
-.case-study-dialog .expo-build-logo {
-  filter: none;
-}
 .case-study-dialog .button-ghost {
   color: var(--text);
   border-color: #46504f;

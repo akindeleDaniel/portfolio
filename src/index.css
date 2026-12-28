@@ -816,11 +816,6 @@ body::before {
 .project[data-project='techagrobridge'] .project-actions .button {
   border-color: #b8d3d0;
 }
-.expo-build-logo {
-  flex-shrink: 0;
-  object-fit: contain;
-  filter: invert(1);
-}
 .project-case-link {
   display: inline-flex;
   align-items: center;
