@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { header, links, nav, site } from '../content.ts'
+import MobileNavigation from './MobileNavigation.tsx'
 
 export default function Header() {
   const location = useLocation()
@@ -55,6 +56,7 @@ export default function Header() {
         >
           <img src="/brands/dao-primary.svg" width={836} height={405} alt="" />
         </Link>
+        <MobileNavigation />
         <button
           ref={menuButton}
           type="button"

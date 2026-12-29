@@ -30,7 +30,10 @@ export default function Hero() {
         <p className="hero-identity">
           {site.name}
           <span aria-hidden="true"> / </span>
-          <span>{site.role}</span>
+          <span>
+            {site.role}
+            <span className="hero-mobile-availability">{hero.availability}</span>
+          </span>
         </p>
         <h1 id="hero-title">
           {hero.title}

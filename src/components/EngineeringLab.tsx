@@ -7,6 +7,7 @@ import { technologyLogos, type TechnologyName } from '../technologies.ts'
 import '../engineeringLab.css'
 import { useAutoSequence } from '../useAutoSequence.ts'
 import PlaybackControls from './PlaybackControls.tsx'
+import { categoryScrollLeft } from '../mobileNavigation.ts'
 
 function ToolLogo({ name }: { name?: TechnologyName }) {
   if (!name) return null
@@ -49,6 +50,19 @@ export default function EngineeringLab() {
       if (!mounted) return
       const tab = track.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')
       if (!tab) return
+      if (window.matchMedia('(max-width: 39.99rem)').matches) {
+        track.scrollTo({
+          left: categoryScrollLeft(
+            track.scrollLeft,
+            track.clientWidth,
+            tab.offsetLeft,
+            tab.offsetWidth,
+          ),
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'instant'
+            : 'smooth',
+        })
+      }
       indicator.style.width = `${tab.offsetWidth}px`
       indicator.style.height = `${tab.offsetHeight}px`
       indicator.style.transform = `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`

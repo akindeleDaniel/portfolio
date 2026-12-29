@@ -155,3 +155,9 @@ export function sequenceSegments(snapshot: SequenceSnapshot, count: number, dura
     return { state, fraction }
   })
 }
+
+// A continuous track uses the same completed stages and active fraction.
+export function sequenceProgress(snapshot: SequenceSnapshot, count: number, duration: number) {
+  const segments = sequenceSegments(snapshot, count, duration)
+  return segments.reduce((total, segment) => total + segment.fraction, 0) / count
+}

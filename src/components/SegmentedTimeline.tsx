@@ -1,6 +1,6 @@
 import { useRef, type ReactNode } from 'react'
 import { useAutoSequence } from '../useAutoSequence.ts'
-import { sequenceSegments } from '../sequencePlayer.ts'
+import { sequenceProgress, sequenceSegments } from '../sequencePlayer.ts'
 import { workshopDestination } from '../workshopNavigation.ts'
 import PlaybackControls from './PlaybackControls.tsx'
 
@@ -27,8 +27,10 @@ export default function SegmentedTimeline({
 }: Props) {
   const element = useRef<HTMLDivElement>(null)
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
+  const mobileButtons = useRef<(HTMLButtonElement | null)[]>([])
   const sequence = useAutoSequence(element, steps.length, duration, finalHold, 100)
   const segments = sequenceSegments(sequence, steps.length, duration)
+  const progress = sequenceProgress(sequence, steps.length, duration)
 
   return (
     <div ref={element} className="workshop">
@@ -87,15 +89,56 @@ export default function SegmentedTimeline({
             <button
               key={step.id}
               type="button"
+              ref={(button) => {
+                mobileButtons.current[index] = button
+              }}
               aria-pressed={sequence.index === index}
+              aria-controls={previewId}
               onClick={() => sequence.select(index)}
+              onKeyDown={(event) => {
+                const next = workshopDestination(event.key, index, steps.length)
+                if (next === null) return
+                event.preventDefault()
+                sequence.select(next)
+                mobileButtons.current[next]?.focus()
+              }}
             >
               {step.name}
             </button>
           ))}
+          <span
+            className="workshop-mobile-progress"
+            role="progressbar"
+            aria-label={`${label} progress`}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(progress * 100)}
+            data-advancing={
+              (sequence.running && sequence.elapsedMs > 0 && !sequence.holding) || undefined
+            }
+          >
+            <i style={{ transform: `scaleX(${progress})` }} />
+          </span>
         </div>
         {children({ index: sequence.index, playing: sequence.playing })}
       </figure>
+      <div
+        className="workshop-mobile-details"
+        aria-live={sequence.playing ? 'off' : 'polite'}
+        aria-atomic="true"
+      >
+        {steps.map((step, index) => (
+          <article
+            key={step.id}
+            aria-hidden={sequence.index !== index}
+            inert={sequence.index !== index}
+          >
+            <h3>{step.name}</h3>
+            <p>{step.text}</p>
+            <p className="workshop-output">{step.output}</p>
+          </article>
+        ))}
+      </div>
     </div>
   )
 }

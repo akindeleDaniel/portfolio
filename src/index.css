@@ -434,6 +434,9 @@ video {
   margin-top: 2rem;
 }
 .hero-actions .button {
+  /* Personal-brand CTA stays lime while project themes change root accents. */
+  --accent: #c4f36b;
+  --accent-text: #0c0e12;
   padding-inline: 1.5rem;
   min-height: 3.25rem;
 }

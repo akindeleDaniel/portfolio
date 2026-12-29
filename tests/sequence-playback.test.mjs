@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createSequencePlayer, sequenceSegments } from '../src/sequencePlayer.ts'
+import { createSequencePlayer, sequenceProgress, sequenceSegments } from '../src/sequencePlayer.ts'
 import { observeSequenceEnvironment } from '../src/sequenceEnvironment.ts'
 
 test('the default clock calls browser-style timers without an invalid receiver', (t) => {
@@ -157,6 +157,44 @@ test('segmented bars fill from the same clock that advances the heading and prev
     { state: 'upcoming', fraction: 0 },
     { state: 'upcoming', fraction: 0 },
   ])
+  f.player.dispose()
+})
+
+test('continuous workshop progress follows pause, manual selection, hold, loop and replay', () => {
+  const f = fixture(4, 5500, 3000, 100)
+  const progress = () => sequenceProgress(f.current(), 4, 5500)
+  f.player.setAvailable(true)
+  assert.equal(progress(), 0)
+  f.advance(8250)
+  f.player.pause()
+  assert.equal(progress(), 0.375)
+  f.advance(10000)
+  assert.equal(progress(), 0.375)
+  assert.equal(f.tasks.size, 0)
+  f.player.select(2)
+  assert.equal(progress(), 0.5)
+  assert.equal(f.current().playing, false)
+  f.player.play()
+  f.advance(11000)
+  assert.equal(progress(), 1)
+  assert.equal(f.current().holding, true)
+  f.advance(2999)
+  assert.equal(progress(), 1)
+  f.advance(1)
+  assert.equal(progress(), 0)
+  f.advance(5500)
+  assert.equal(progress(), 0.25)
+  f.player.select(3)
+  assert.equal(progress(), 0.75)
+  f.player.restart()
+  assert.equal(progress(), 0)
+  assert.equal(f.current().playing, true)
+  f.advance(2200)
+  f.player.setAvailable(false)
+  assert.equal(progress(), 0.1)
+  f.advance(10000)
+  assert.equal(progress(), 0.1)
+  assert.equal(f.tasks.size, 0)
   f.player.dispose()
 })
 

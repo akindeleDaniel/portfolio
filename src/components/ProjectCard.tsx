@@ -30,7 +30,7 @@ export default function ProjectCard({ project, active }: Props) {
           <img
             src={project.image.src}
             srcSet={project.image.srcSet}
-            sizes="(min-width: 78rem) 360px, (min-width: 56rem) 46vw, 100vw"
+            sizes="(min-width: 78rem) 360px, (min-width: 56rem) 46vw, (min-width: 40rem) calc(46vw - 12px), 100vw"
             alt={project.image.alt}
             width={project.image.width}
             height={project.image.height}
