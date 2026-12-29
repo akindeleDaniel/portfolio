@@ -1,0 +1,115 @@
+/* Content-fit adjustments only. Phone rules below 640px and the full-width
+   desktop layout at 1248px+ remain unchanged. */
+@media (min-width: 40rem) and (max-width: 55.99rem) {
+  .header-inner {
+    min-height: 4.75rem;
+  }
+  .header .brand img {
+    width: 5rem;
+  }
+  .mobile-drawer-panel {
+    width: min(60%, 24rem);
+    padding-inline: 1.75rem;
+  }
+  .mobile-drawer nav a {
+    min-height: 3.5rem;
+    font-size: 1.35rem;
+  }
+
+  .hero-home {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: clamp(1.5rem, 4vw, 2rem);
+    padding-block: 2.5rem 2rem;
+    align-items: center;
+  }
+  .hero-home h1 {
+    font-size: clamp(1.9rem, 4vw, 2.25rem);
+    max-width: 21ch;
+  }
+  .hero-identity {
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-bottom: 1.25rem;
+  }
+  .hero-identity > span[aria-hidden] {
+    display: none;
+  }
+  .hero-intro {
+    margin-top: 1.25rem;
+    line-height: 1.75;
+  }
+  .hero-actions {
+    gap: 0.75rem 1rem;
+    margin-top: 1.5rem;
+  }
+  .hero-actions .button {
+    padding-inline: 1.15rem;
+  }
+  .hero-details {
+    margin-top: 1.25rem;
+  }
+  .hero-portrait {
+    width: 100%;
+    min-width: 0;
+    justify-self: end;
+  }
+  .hero-portrait figcaption {
+    justify-content: flex-start;
+    gap: 0.25rem;
+    line-height: 1.7;
+  }
+  .hero-portrait figcaption span {
+    width: 100%;
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .about-editorial {
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    align-items: start;
+  }
+  .about-photograph {
+    width: 100%;
+    min-width: 0;
+    margin: 0.25rem 0 0;
+  }
+  .about-copy h2 {
+    font-size: clamp(2rem, 4vw, 2.55rem);
+    margin-bottom: 1.25rem;
+  }
+  .about-copy > p {
+    line-height: 1.8;
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 77.99rem) {
+  .selected-work .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+    align-items: stretch;
+  }
+  /* One shared 4:3 frame fits the complete TechAgroBridge artwork. The wider
+     mockups remain contained, with intentional space above and below them. */
+  .selected-work .project-image {
+    aspect-ratio: 4 / 3;
+  }
+  .selected-work .project h3 {
+    font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+    overflow-wrap: anywhere;
+  }
+  .selected-work .project-status {
+    min-height: 3.2em;
+  }
+  .selected-work .project-actions {
+    gap: 0.5rem 0.75rem;
+  }
+  .selected-work .project-actions > a {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .selected-work .project-actions .button {
+    white-space: normal;
+    text-align: center;
+  }
+}

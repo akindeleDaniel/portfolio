@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-ssr/
+package-lock.json
+Portfolio-V2-Handoff-v2/
+public/
+src/assets/
+src/snippets/
+AGENTS.md
+.git/
+.agents/
+.codex/
+.aws/

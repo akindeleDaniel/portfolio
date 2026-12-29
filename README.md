@@ -2,6 +2,13 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
+## Code formatting
+
+Run `npm run format` to format the source, tests and configuration files with Prettier.
+Run `npm run format:check` to check formatting without changing files.
+The configuration uses two-space indentation, single quotes and no semicolons.
+Reference handoffs, public assets, code samples and generated files are excluded.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)

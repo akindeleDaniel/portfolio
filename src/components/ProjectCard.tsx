@@ -1,40 +1,68 @@
-import { Link } from 'react-router-dom'
-import type { Project } from '../content.ts'
+import { Link, useLocation } from 'react-router-dom'
+import { caseStudyUi, type Project } from '../content.ts'
+import { projectHref } from '../projectExperience.ts'
+import ProjectBrand from './ProjectBrand.tsx'
+import ExpoBuildLink from './ExpoBuildLink.tsx'
 
-export default function ProjectCard({ project }: { project: Project }) {
-  const internal = project.href.startsWith('/')
+type Props = {
+  project: Project
+  active: boolean
+}
+
+export default function ProjectCard({ project, active }: Props) {
+  const location = useLocation()
+  const caseStudyHref = projectHref(location.search, project.slug)
   return (
-    <article className="card project">
+    <article
+      className="project"
+      data-project={project.slug}
+      data-active={active || undefined}
+      aria-labelledby={`project-title-${project.slug}`}
+    >
       {project.image && (
-        <div className="project-image">
+        <Link
+          to={caseStudyHref}
+          state={{ projectOverlay: true }}
+          className="project-image"
+          aria-haspopup="dialog"
+          aria-label={`${caseStudyUi.openLabel}: ${project.name}`}
+        >
           <img
             src={project.image.src}
+            srcSet={project.image.srcSet}
+            sizes="(min-width: 78rem) 360px, (min-width: 56rem) 46vw, (min-width: 40rem) calc(46vw - 12px), 100vw"
             alt={project.image.alt}
             width={project.image.width}
             height={project.image.height}
             loading="lazy"
+            decoding="async"
           />
-        </div>
+        </Link>
       )}
-      <div className="card-body">
-        {project.label && <p className="kicker">{project.label}</p>}
-        <h3>{project.name}</h3>
+      <div className="project-copy">
+        <h3 id={`project-title-${project.slug}`}>
+          <ProjectBrand slug={project.slug} iconOnly />
+          {project.name}
+        </h3>
+        {project.label && <p className="project-status">{project.label}</p>}
         <p>{project.summary}</p>
-        {project.highlights && (
-          <ul className="checks">
-            {project.highlights.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-        )}
-        <ul className="tags">
-          {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
-        </ul>
-        <div className="actions">
-          {internal
-            ? <Link to={project.href} className="button">Read the case study</Link>
-            : <a href={project.href} className="button" target="_blank" rel="noreferrer">View project</a>}
+        <div className="project-actions">
+          {project.expoBuild && <ExpoBuildLink build={project.expoBuild} />}
           {project.liveUrl && (
-            <a href={project.liveUrl} className="button button-ghost" target="_blank" rel="noreferrer">Live site</a>
+            <a href={project.liveUrl} className="button" target="_blank" rel="noreferrer">
+              {caseStudyUi.liveLabel}
+            </a>
           )}
+          <Link
+            id={`case-study-${project.slug}`}
+            to={caseStudyHref}
+            state={{ projectOverlay: true }}
+            className="project-case-link"
+            aria-haspopup="dialog"
+          >
+            {caseStudyUi.openLabel}
+            <span className="sr-only">: {project.name}</span>
+          </Link>
         </div>
       </div>
     </article>

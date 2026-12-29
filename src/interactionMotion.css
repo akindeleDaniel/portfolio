@@ -1,0 +1,267 @@
+.playback-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+.playback-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.4rem 0.5rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.playback-controls button:hover:not(:disabled) {
+  color: var(--accent);
+}
+.playback-controls button:disabled {
+  color: var(--muted);
+  cursor: default;
+  opacity: 0.7;
+}
+.sequence-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+  padding-block: 0.25rem;
+}
+.sequence-toolbar > span {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.workshop > .sequence-toolbar {
+  order: -2;
+}
+.workshop-stages button {
+  transition: color 180ms ease;
+}
+.workshop-stages button:hover,
+.workshop-stages button:focus-visible {
+  color: var(--accent);
+}
+.workshop-section .workshop-stages button[aria-pressed='true'] {
+  color: var(--accent);
+}
+.stage-progress {
+  display: block;
+  width: 100%;
+  height: 3px;
+  min-height: 3px;
+  margin-top: 1rem;
+  background: #303c2b;
+  overflow: hidden;
+}
+.stage-progress > i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.stage-progress > i[data-state='complete'] {
+  opacity: 0.5;
+}
+.stage-progress > i[data-state='active'] {
+  transition: transform 100ms linear;
+}
+.workshop-mobile-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.3rem;
+  margin-bottom: 0.8rem;
+}
+.workshop-mobile-stages button {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.2rem;
+  border: 1px solid #53644c;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.65rem;
+  cursor: pointer;
+}
+.workshop-mobile-stages button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #222d1b;
+}
+.assembly-board {
+  pointer-events: none;
+}
+.architecture-node {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+.architecture-node[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--project-brand) 12%, #101519);
+}
+.architecture-node:hover {
+  border-color: var(--accent);
+  background: #1a2421;
+}
+.architecture-details-grid {
+  display: grid;
+  align-items: start;
+}
+.architecture-details-grid > .architecture-detail {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.architecture-detail[aria-hidden='true'] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.case-architecture .architecture-connection .architecture-pulse {
+  animation: architecture-pulse 1600ms linear infinite;
+  animation-play-state: paused;
+}
+.case-architecture[data-running] .architecture-connection .architecture-pulse {
+  animation-play-state: running;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .case-architecture .architecture-connection .architecture-pulse.architecture-manual-pulse {
+    animation: architecture-pulse 1200ms ease-out 1;
+    animation-play-state: running;
+  }
+}
+.lab-categories button {
+  padding-inline: 0.4rem;
+  border-radius: 0.3rem 0.3rem 0 0;
+}
+.lab-tools button {
+  box-shadow: inset 0 -2px 0 #27342b;
+}
+.lab-tools button:hover,
+.lab-tools button:focus-visible {
+  border-color: var(--lab-accent);
+  background: #1b281a;
+}
+.lab-tools .interaction-cue {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: #aabd99;
+}
+.lab-tools button[aria-pressed='true'] .interaction-cue {
+  color: var(--lab-accent);
+}
+.lab-connections button {
+  border-radius: 0.3rem;
+  padding-inline: 0.35rem;
+}
+.lab-connections button:hover,
+.lab-connections button:focus-visible {
+  background: #1c2818;
+  text-decoration-thickness: 2px;
+}
+.lab-flow > .playback-controls {
+  margin-bottom: 0.75rem;
+}
+.lab-flow-path button {
+  border: 1px solid #52634f;
+  border-radius: 0.35rem;
+  transition:
+    border-color 250ms ease,
+    background-color 250ms ease;
+}
+.lab-flow-path button[data-flow-active] {
+  background: #1c2818;
+  border-color: var(--lab-accent);
+}
+.lab-flow-path button[data-active] {
+  box-shadow: inset 0 -2px 0 var(--lab-accent);
+}
+.lab-flow-path button[data-flow-active]::after {
+  color: var(--lab-accent);
+}
+.lab-flow[data-direction='response'] .lab-flow-path button::after {
+  transform: rotate(180deg);
+}
+@keyframes lab-transfer {
+  0%,
+  100% {
+    opacity: 0.35;
+    translate: -2px 0;
+  }
+  50% {
+    opacity: 1;
+    translate: 2px 0;
+  }
+}
+.lab-flow[data-running] .lab-flow-path button[data-flow-active]::after {
+  animation: lab-transfer 800ms ease-in-out infinite;
+}
+.project-image {
+  position: relative;
+}
+.project-image:hover,
+.project-image:focus-visible {
+  border-color: var(--accent);
+}
+.project-image img {
+  transition:
+    transform 240ms ease,
+    filter 240ms ease;
+}
+.project-image:hover img,
+.project-image:focus-visible img {
+  transform: scale(1.015);
+  filter: brightness(1.035);
+}
+button:not(:disabled),
+a[href],
+summary {
+  cursor: pointer;
+}
+button:not(:disabled):active,
+a.button:active {
+  filter: brightness(0.88);
+}
+.footer-links a {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+  text-decoration-color: #596562;
+}
+@media (min-width: 64rem) {
+  .workshop > .sequence-toolbar {
+    order: 0;
+  }
+  .workshop-mobile-stages {
+    display: none;
+  }
+}
+@media (max-width: 45rem) {
+  @keyframes lab-transfer {
+    0%,
+    100% {
+      opacity: 0.35;
+      translate: 0 -2px;
+    }
+    50% {
+      opacity: 1;
+      translate: 0 2px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-progress > i[data-state='active'] {
+    transition: none;
+  }
+  .case-architecture .architecture-connection .architecture-pulse,
+  .lab-flow[data-running] .lab-flow-path button[data-flow-active]::after {
+    animation: none;
+  }
+}
