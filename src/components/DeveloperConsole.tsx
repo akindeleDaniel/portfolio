@@ -102,7 +102,7 @@ export default function DeveloperConsole({ returnFocus, onClose }: Props) {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.6"
+            strokeWidth="2.4"
             strokeLinecap="round"
             aria-hidden="true"
           >
